@@ -1,0 +1,49 @@
+package org.dhis2.mobile.omrocr.data
+
+import org.dhis2.mobile.omrocr.omr.model.PaperSection
+import org.dhis2.mobile.omrocr.omr.reader.GrayImage
+import org.dhis2.mobile.omrocr.omr.reader.SectionRead
+import org.dhis2.mobile.omrocr.omr.reader.TallyBubbleReader
+import org.opencv.core.CvType
+import org.opencv.core.Mat
+import org.opencv.core.Size
+import org.opencv.imgproc.Imgproc
+
+/** Feeds a section crop to the [TallyBubbleReader] at the section's work size. */
+internal object OpenCvTallySectionReader {
+    /**
+     * Reads [crop], the gray (CV_8UC1) section crop. Throws
+     * [org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException] when it can't be read safely.
+     * [crop] isn't changed; when [SectionRead.upsideDown] is true, the caller turns it for display.
+     */
+    fun read(
+        crop: Mat,
+        section: PaperSection,
+    ): SectionRead {
+        require(crop.type() == CvType.CV_8UC1) { "The crop must be 8-bit gray" }
+        val reader = TallyBubbleReader(section.bubbles)
+        reader.checkShape(crop.cols(), crop.rows(), section)
+        val work = Mat()
+        try {
+            Imgproc.resize(
+                crop,
+                work,
+                Size(section.workWidth.toDouble(), section.workHeight.toDouble()),
+                0.0,
+                0.0,
+                Imgproc.INTER_AREA,
+            )
+            return reader.read(work.toGrayImage(), section)
+        } finally {
+            work.release()
+        }
+    }
+
+    private fun Mat.toGrayImage(): GrayImage {
+        val bytes = ByteArray(cols() * rows())
+        get(0, 0, bytes)
+        return GrayImage(cols(), rows(), IntArray(bytes.size) { bytes[it].toInt() and BYTE_MASK })
+    }
+
+    private const val BYTE_MASK = 0xFF
+}
