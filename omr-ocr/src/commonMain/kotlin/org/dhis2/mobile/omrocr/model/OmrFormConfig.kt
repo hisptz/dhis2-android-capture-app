@@ -1,21 +1,22 @@
 package org.dhis2.mobile.omrocr.model
 
+import org.dhis2.mobile.omrocr.omr.model.PaperSection
+
 /**
- * Describes where every value is printed on one photographed page (a section, or the whole form
- * when the data set has no sections), so the OMR reader knows which circles to look at and which
- * data value each one belongs to.
+ * What to read on one photographed page and which data value each printed cell belongs to.
  *
- * PLACEHOLDER: the real layout will be shared later. Add the circle positions to [OmrField]
- * when it arrives; nothing outside the processor needs to change.
+ * [paperSection] is null when the page has no registered paper layout: the photo is then only kept
+ * as a preview and no value is read.
  */
 data class OmrFormConfig(
     val dataSetUid: String,
     val sectionUid: String?,
     val fields: List<OmrField>,
+    val paperSection: PaperSection? = null,
 )
 
 data class OmrField(
+    val cellKey: String,
     val dataElementUid: String,
     val categoryOptionComboUid: String,
-    // TODO: add the circle positions/sizes and the value each circle stands for.
 )
