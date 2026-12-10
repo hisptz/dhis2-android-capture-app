@@ -42,6 +42,7 @@ import org.dhis2.mobile.omrocr.resources.form_scan_setup_mismatch
 import org.dhis2.mobile.omrocr.resources.form_scan_title
 import org.dhis2.mobile.omrocr.resources.form_scan_try_again
 import org.dhis2.mobile.omrocr.ui.component.DiscardScanBottomSheet
+import org.dhis2.mobile.omrocr.ui.component.ReplaceValuesBottomSheet
 import org.dhis2.mobile.omrocr.ui.contracts.CameraCapture
 import org.dhis2.mobile.omrocr.ui.contracts.PlatformBackHandler
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
@@ -99,6 +100,8 @@ fun FormScanScreen(
         onSaveClick = viewModel::onSaveClick,
         onDiscardConfirmed = viewModel::onDiscardConfirmed,
         onDiscardDismissed = viewModel::onDiscardDismissed,
+        onReplaceConfirmed = viewModel::onReplaceConfirmed,
+        onReplaceDismissed = viewModel::onReplaceDismissed,
     )
 }
 
@@ -116,6 +119,8 @@ fun FormScanContent(
     onSaveClick: () -> Unit,
     onDiscardConfirmed: () -> Unit,
     onDiscardDismissed: () -> Unit,
+    onReplaceConfirmed: () -> Unit,
+    onReplaceDismissed: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -167,6 +172,7 @@ fun FormScanContent(
             when (val step = uiState.step) {
                 FormScanStep.Loading -> StatusContent(Res.string.form_scan_loading)
                 FormScanStep.ScanSetupMismatch -> ErrorContent(message = Res.string.form_scan_setup_mismatch)
+                is FormScanStep.NotEditable -> ErrorContent(message = step.reason.message())
                 is FormScanStep.Processing -> StatusContent(Res.string.form_scan_processing)
                 FormScanStep.Saved -> StatusContent(Res.string.form_scan_saving)
                 is FormScanStep.Camera ->
@@ -191,7 +197,7 @@ fun FormScanContent(
                             scan = scan,
                             canSave = uiState.canSave,
                             isSaving = uiState.isSaving,
-                            saveFailed = uiState.saveFailed,
+                            saveError = uiState.saveError,
                             onSaveClick = onSaveClick,
                             onRetakeClick = onRetakeClick,
                         )
@@ -214,6 +220,14 @@ fun FormScanContent(
         DiscardScanBottomSheet(
             onDiscardConfirmed = onDiscardConfirmed,
             onDiscardDismissed = onDiscardDismissed,
+        )
+    }
+
+    uiState.replaceConfirmationCount?.let { count ->
+        ReplaceValuesBottomSheet(
+            replacedCount = count,
+            onReplaceConfirmed = onReplaceConfirmed,
+            onReplaceDismissed = onReplaceDismissed,
         )
     }
 }
@@ -319,6 +333,8 @@ private fun FormScanContentPreview(uiState: FormScanUiState) {
             onSaveClick = {},
             onDiscardConfirmed = {},
             onDiscardDismissed = {},
+            onReplaceConfirmed = {},
+            onReplaceDismissed = {},
         )
     }
 }

@@ -1,5 +1,6 @@
 package org.dhis2.mobile.omrocr.di
 
+import org.dhis2.mobile.omrocr.data.D2DataValueStore
 import org.dhis2.mobile.omrocr.data.FormSectionsRepositoryImpl
 import org.dhis2.mobile.omrocr.data.OmrTargetsCheckerImpl
 import org.dhis2.mobile.omrocr.data.OpenCvFormImageProcessor
@@ -17,6 +18,6 @@ internal actual val formScanPlatformModule: Module =
         factory<FormSectionsRepository> { FormSectionsRepositoryImpl(d2 = get(), dispatcher = get()) }
         factory<OmrTargetsChecker> { OmrTargetsCheckerImpl(d2 = get(), dispatcher = get()) }
         factory<ScannedValuesRepository> {
-            ScannedValuesRepositoryImpl(d2 = get(), domainErrorMapper = get(), dispatcher = get())
+            ScannedValuesRepositoryImpl(store = D2DataValueStore(d2 = get()), domainErrorMapper = get(), dispatcher = get())
         }
     }

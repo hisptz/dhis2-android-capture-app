@@ -20,6 +20,7 @@ import org.dhis2.mobile.omrocr.resources.Res
 import org.dhis2.mobile.omrocr.resources.form_scan_processed_image
 import org.dhis2.mobile.omrocr.resources.form_scan_retake_photo
 import org.dhis2.mobile.omrocr.resources.form_scan_values_read
+import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.dhis2.mobile.omrocr.ui.state.SectionScan
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
 import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
@@ -34,7 +35,7 @@ fun ScanPreviewContent(
     scan: SectionScan,
     canSave: Boolean,
     isSaving: Boolean,
-    saveFailed: Boolean,
+    saveError: SaveError?,
     onSaveClick: () -> Unit,
     onRetakeClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -61,9 +62,7 @@ fun ScanPreviewContent(
                 enabled = canSave,
                 onClick = onSaveClick,
             )
-            if (saveFailed) {
-                SaveFailedText()
-            }
+            saveError?.let { SaveErrorText(it) }
         }
         Button(
             modifier = Modifier.fillMaxWidth(),
@@ -85,7 +84,7 @@ private fun SingleScanPreviewContentPreview() {
             scan = SectionScan(previewImage = ImageBitmap(300, 400), values = emptyList()),
             canSave = true,
             isSaving = false,
-            saveFailed = false,
+            saveError = null,
             onSaveClick = {},
             onRetakeClick = {},
         )
@@ -101,7 +100,7 @@ private fun SectionScanPreviewContentPreview() {
             scan = SectionScan(previewImage = ImageBitmap(300, 400), values = emptyList()),
             canSave = true,
             isSaving = false,
-            saveFailed = false,
+            saveError = null,
             onSaveClick = {},
             onRetakeClick = {},
         )

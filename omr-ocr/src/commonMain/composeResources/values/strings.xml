@@ -28,4 +28,17 @@
     <string name="form_scan_discard_description">The photos and the values read from them will be lost.</string>
     <string name="form_scan_discard">Discard</string>
     <string name="form_scan_cancel">Cancel</string>
+    <string name="form_scan_replace_title">Replace values already entered?</string>
+    <plurals name="form_scan_replace_description">
+        <item quantity="one">%1$d value already entered for this period will be replaced by the scan.</item>
+        <item quantity="other">%1$d values already entered for this period will be replaced by the scan.</item>
+    </plurals>
+    <string name="form_scan_replace">Replace</string>
+    <plurals name="form_scan_values_not_saved">
+        <item quantity="one">%1$d value could not be saved. Try again.</item>
+        <item quantity="other">%1$d values could not be saved. Try again.</item>
+    </plurals>
+    <string name="form_scan_not_editable_no_access">You do not have permission to enter data in this data set.</string>
+    <string name="form_scan_not_editable_closed">This period is closed for data entry, so scanned values cannot be saved.</string>
+    <string name="form_scan_not_editable_not_available">Data cannot be entered for this organisation unit, period and category options.</string>
 </resources>
