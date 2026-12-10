@@ -76,6 +76,7 @@ class OpenCvFormImageProcessor : FormImageProcessor {
                 categoryOptionComboUid = field.categoryOptionComboUid,
                 value = cellRead.count.toString(),
                 cellKey = field.cellKey,
+                toCheck = cellRead.unsure,
             )
         }
     }

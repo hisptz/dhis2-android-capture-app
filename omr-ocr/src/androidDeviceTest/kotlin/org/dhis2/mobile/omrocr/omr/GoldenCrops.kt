@@ -86,6 +86,9 @@ internal class GoldenCrops(
                         problems += "$file '$key': read ${read[key]}, paper says $value"
                     }
                     orangePerPhoto += result.uncertainMarkCount
+                    if (result.uncertainMarkCount > 0 && result.values.none { it.toCheck }) {
+                        problems += "$file: ${result.uncertainMarkCount} orange rings but no cell flagged to check"
+                    }
                     referenceOrange += reference.optInt("orange")
 
                     val decisions = decisions(bitmap, section)

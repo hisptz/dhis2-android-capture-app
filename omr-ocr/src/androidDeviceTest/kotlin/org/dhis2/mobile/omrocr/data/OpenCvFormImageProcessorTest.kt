@@ -49,6 +49,7 @@ class OpenCvFormImageProcessorTest {
                 },
             )
             assertEquals(0, result.uncertainMarkCount)
+            assertTrue(result.values.none { it.toCheck })
         }
 
     @Test

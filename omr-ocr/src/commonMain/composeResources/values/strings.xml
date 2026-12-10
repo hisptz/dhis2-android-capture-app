@@ -13,6 +13,7 @@
     <string name="form_scan_camera_unavailable">Camera scanning is not available on this device.</string>
     <string name="form_scan_processed_image">Processed paper form</string>
     <string name="form_scan_values_read">Values read: %1$d</string>
+    <string name="form_scan_cell_to_check">Check this count</string>
     <string name="form_scan_save_values">Save and review values</string>
     <string name="form_scan_save_failed">The values could not be saved. Try again.</string>
     <string name="form_scan_sections_hint">Take one photo of each section of the paper form.</string>

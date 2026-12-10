@@ -36,7 +36,34 @@ data class SectionScan(
 ) {
     /** Values read from the photo, not counting empty cells. */
     val readValueCount: Int get() = values.count { (it.value.toDoubleOrNull() ?: 0.0) > 0.0 }
+
+    /** One line per printed cell, in the order of the paper, for the user to compare with the photo. */
+    val cellCounts: List<CellCount>
+        get() =
+            values.mapNotNull { value ->
+                value.cellKey?.let { key ->
+                    CellCount(label = key.cellLabel(), count = value.value, toCheck = value.toCheck)
+                }
+            }
 }
+
+/** A cell as the user reads it on the review screen: its printed row and column, and its count. */
+data class CellCount(
+    val label: String,
+    val count: String,
+    val toCheck: Boolean,
+) {
+    val isEmpty: Boolean get() = (count.toDoubleOrNull() ?: 0.0) == 0.0
+}
+
+private const val CELL_KEY_SEPARATOR = " | "
+private const val CELL_LABEL_SEPARATOR = " · "
+
+/** `"C | BCG | Boys"` becomes `"BCG · Boys"`: the section is already named on the screen. */
+private fun String.cellLabel(): String =
+    split(CELL_KEY_SEPARATOR)
+        .let { parts -> if (parts.size > 1) parts.drop(1) else parts }
+        .joinToString(CELL_LABEL_SEPARATOR)
 
 sealed interface SaveError {
     data object Failed : SaveError
