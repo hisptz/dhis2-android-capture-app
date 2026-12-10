@@ -63,7 +63,7 @@ class FormScanViewModelTest {
     private fun createViewModel() =
         FormScanViewModel(
             parameters = parameters,
-            getFormSections = GetFormSections(repository = sectionsRepository),
+            getFormSections = GetFormSections(repository = sectionsRepository, configRepository = configRepository),
             readScannedForm = ReadScannedForm(configRepository = configRepository, formImageProcessor = processor),
             saveScannedValues = SaveScannedValues(repository = valuesRepository),
         )

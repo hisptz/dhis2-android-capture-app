@@ -27,6 +27,9 @@ class FakeFormImageProcessor : FormImageProcessor {
 
 class FakeConfigRepository : OmrFormConfigRepository {
     var hasConfig = true
+    var pages: List<FormSection>? = null
+
+    override fun scanPages(dataSetUid: String): List<FormSection>? = pages
 
     override fun configFor(
         dataSetUid: String,
