@@ -6,6 +6,7 @@ import org.dhis2.mobile.omrocr.model.OmrField
 import org.dhis2.mobile.omrocr.model.OmrFormConfig
 import org.dhis2.mobile.omrocr.omr.forms.FormForDataSet
 import org.dhis2.mobile.omrocr.omr.forms.OmrForms
+import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 import org.dhis2.mobile.omrocr.omr.model.OmrForm
 import org.dhis2.mobile.omrocr.omr.model.PaperSection
 
@@ -16,6 +17,8 @@ internal class HardCodedOmrFormConfigRepository(
         OmrForms.find(dataSetUid, forms)?.form?.sections?.map { section ->
             FormSection(uid = section.pageUid, displayName = section.title)
         }
+
+    override fun idSetFor(dataSetUid: String): Dhis2IdSet? = OmrForms.find(dataSetUid, forms)?.idSet
 
     override fun configFor(
         dataSetUid: String,

@@ -13,6 +13,7 @@ import org.dhis2.mobile.commons.extensions.launchUseCase
 import org.dhis2.mobile.omrocr.domain.GetFormSections
 import org.dhis2.mobile.omrocr.domain.ReadScannedForm
 import org.dhis2.mobile.omrocr.domain.SaveScannedValues
+import org.dhis2.mobile.omrocr.domain.ScanSetupException
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.dhis2.mobile.omrocr.ui.state.FormScanUiState
@@ -33,7 +34,12 @@ class FormScanViewModel(
 
     init {
         launchUseCase {
-            val sections = getFormSections(parameters.dataSetUid).getOrNull().orEmpty()
+            val result = getFormSections(parameters.dataSetUid)
+            if (result.exceptionOrNull() is ScanSetupException) {
+                _uiState.update { it.copy(isLoadingSections = false, step = FormScanStep.ScanSetupMismatch) }
+                return@launchUseCase
+            }
+            val sections = result.getOrNull().orEmpty()
             _uiState.update { state ->
                 if (sections.isEmpty()) {
                     state.copy(
@@ -131,7 +137,7 @@ class FormScanViewModel(
         val state = _uiState.value
         if (state.isSaving) return
         when (val step = state.step) {
-            FormScanStep.Loading -> exit()
+            FormScanStep.Loading, FormScanStep.ScanSetupMismatch -> exit()
             FormScanStep.SectionList ->
                 if (state.hasAnyScan) showDiscardConfirmation() else exit()
             is FormScanStep.Camera -> returnToListOrExit(step.sectionUid)

@@ -17,7 +17,7 @@ val formScanModule =
         includes(formScanPlatformModule)
 
         single<OmrFormConfigRepository> { HardCodedOmrFormConfigRepository() }
-        factory { GetFormSections(repository = get(), configRepository = get()) }
+        factory { GetFormSections(repository = get(), configRepository = get(), targetsChecker = get()) }
         factory { ReadScannedForm(configRepository = get(), formImageProcessor = get()) }
         factory { SaveScannedValues(repository = get()) }
 

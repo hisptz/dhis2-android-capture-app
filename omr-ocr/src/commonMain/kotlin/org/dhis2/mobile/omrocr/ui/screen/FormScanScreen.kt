@@ -38,6 +38,7 @@ import org.dhis2.mobile.omrocr.resources.form_scan_permission_denied
 import org.dhis2.mobile.omrocr.resources.form_scan_photographing_section
 import org.dhis2.mobile.omrocr.resources.form_scan_processing
 import org.dhis2.mobile.omrocr.resources.form_scan_saving
+import org.dhis2.mobile.omrocr.resources.form_scan_setup_mismatch
 import org.dhis2.mobile.omrocr.resources.form_scan_title
 import org.dhis2.mobile.omrocr.resources.form_scan_try_again
 import org.dhis2.mobile.omrocr.ui.component.DiscardScanBottomSheet
@@ -165,6 +166,7 @@ fun FormScanContent(
         ) {
             when (val step = uiState.step) {
                 FormScanStep.Loading -> StatusContent(Res.string.form_scan_loading)
+                FormScanStep.ScanSetupMismatch -> ErrorContent(message = Res.string.form_scan_setup_mismatch)
                 is FormScanStep.Processing -> StatusContent(Res.string.form_scan_processing)
                 FormScanStep.Saved -> StatusContent(Res.string.form_scan_saving)
                 is FormScanStep.Camera ->
@@ -277,7 +279,7 @@ private fun CameraContent(
 @Composable
 private fun ErrorContent(
     message: StringResource,
-    onTryAgainClick: () -> Unit,
+    onTryAgainClick: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(Spacing.Spacing16),
@@ -290,12 +292,14 @@ private fun ErrorContent(
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center,
         )
-        Button(
-            modifier = Modifier.fillMaxWidth(),
-            style = ButtonStyle.FILLED,
-            text = stringResource(Res.string.form_scan_try_again),
-            onClick = onTryAgainClick,
-        )
+        if (onTryAgainClick != null) {
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                style = ButtonStyle.FILLED,
+                text = stringResource(Res.string.form_scan_try_again),
+                onClick = onTryAgainClick,
+            )
+        }
     }
 }
 

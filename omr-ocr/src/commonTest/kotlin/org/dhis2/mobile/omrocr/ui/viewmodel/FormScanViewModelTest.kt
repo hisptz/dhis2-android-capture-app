@@ -12,12 +12,15 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.dhis2.mobile.omrocr.domain.GetFormSections
+import org.dhis2.mobile.omrocr.domain.OmrTargetProblem
 import org.dhis2.mobile.omrocr.domain.ReadScannedForm
 import org.dhis2.mobile.omrocr.domain.SaveScannedValues
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.model.FormScanResult
 import org.dhis2.mobile.omrocr.model.FormSection
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
+import org.dhis2.mobile.omrocr.omr.model.Dhis2Target
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.mockito.kotlin.mock
 import kotlin.test.AfterTest
@@ -37,6 +40,7 @@ class FormScanViewModelTest {
     private val configRepository = FakeConfigRepository()
     private val sectionsRepository = FakeSectionsRepository()
     private val valuesRepository = FakeScannedValuesRepository()
+    private val targetsChecker = FakeTargetsChecker()
 
     private val parameters =
         FormScanParameters(
@@ -63,7 +67,12 @@ class FormScanViewModelTest {
     private fun createViewModel() =
         FormScanViewModel(
             parameters = parameters,
-            getFormSections = GetFormSections(repository = sectionsRepository, configRepository = configRepository),
+            getFormSections =
+                GetFormSections(
+                    repository = sectionsRepository,
+                    configRepository = configRepository,
+                    targetsChecker = targetsChecker,
+                ),
             readScannedForm = ReadScannedForm(configRepository = configRepository, formImageProcessor = processor),
             saveScannedValues = SaveScannedValues(repository = valuesRepository),
         )
@@ -122,6 +131,24 @@ class FormScanViewModelTest {
 
             assertEquals(FormScanStep.Camera(null), viewModel.uiState.value.step)
             assertFalse(viewModel.uiState.value.isLoadingSections)
+        }
+
+    @Test
+    fun `a form whose ids do not fit the data set shows the setup error and back exits`() =
+        runTest(testDispatcher) {
+            configRepository.pages = listOf(sectionA)
+            configRepository.idSet = Dhis2IdSet(name = "Form", dataSetUid = "dataSetUid", targets = emptyMap())
+            targetsChecker.problems = listOf(OmrTargetProblem("A | Row", Dhis2Target("de", "coc"), OmrTargetProblem.Reason.GREYED_FIELD))
+            val viewModel = createViewModel()
+            val exits = collectExit(viewModel)
+            advanceUntilIdle()
+
+            assertEquals(FormScanStep.ScanSetupMismatch, viewModel.uiState.value.step)
+            assertFalse(viewModel.uiState.value.hasSections)
+
+            viewModel.onBack()
+
+            assertEquals(1, exits.size)
         }
 
     @Test

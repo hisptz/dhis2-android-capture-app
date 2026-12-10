@@ -32,6 +32,8 @@ data class SectionScan(
 sealed interface FormScanStep {
     data object Loading : FormScanStep
 
+    data object ScanSetupMismatch : FormScanStep
+
     data object SectionList : FormScanStep
 
     data class Camera(

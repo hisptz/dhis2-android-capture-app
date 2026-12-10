@@ -8,6 +8,7 @@
     <string name="form_scan_processing">Reading the photo…</string>
     <string name="form_scan_saving">Saving…</string>
     <string name="form_scan_failed">The photo could not be processed. Make sure the whole page is visible and try again.</string>
+    <string name="form_scan_setup_mismatch">The scan setup of this form does not match the data set on this phone. Ask your administrator.</string>
     <string name="form_scan_permission_denied">Camera access is needed to scan the paper form. Allow it and try again.</string>
     <string name="form_scan_camera_unavailable">Camera scanning is not available on this device.</string>
     <string name="form_scan_processed_image">Processed paper form</string>
