@@ -13,10 +13,7 @@ class SectionNotReadableException(
     val reason: RefusalReason,
 ) : Exception("Section not readable: $reason")
 
-/**
- * One bubble, at its layout position ([fx], [fy] as fractions of the upright crop). [counted] and
- * [unsure] are the reader's own decisions.
- */
+/** One bubble at its ring centre ([fx], [fy] fractions); [score] is the share of its inside that is ink. */
 data class BubbleRead(
     val fx: Double,
     val fy: Double,
@@ -25,10 +22,7 @@ data class BubbleRead(
     val unsure: Boolean,
     val far: Boolean,
 ) {
-    /**
-     * A counted bubble the reader was not sure of: the user should check it (orange ring). A bubble
-     * that is not counted is never shown to check, even when its score was close to the threshold.
-     */
+    /** A counted bubble the user should check (orange ring). */
     val toCheck: Boolean get() = counted && unsure
 }
 

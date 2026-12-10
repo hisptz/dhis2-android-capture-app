@@ -11,13 +11,6 @@
     "B | Children vaccinated | Girls | 12-23m": "10",
     "B | Children vaccinated | Boys | 24-59m": "3",
     "B | Children vaccinated | Girls | 24-59m": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG...........................G.............................GGGGG.........................GGGGGGGGGG....................GGG...........................GGGGGGGGGG....................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -54,13 +47,6 @@
     "C | Rota 1 | Girls": "5",
     "C | Rota 2 | Boys": "9",
     "C | Rota 2 | Girls": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.......GGGGGGGGGGGGG.......GGGGGGGGG.G.........GGGGGGGGG.GGGG......GG........GGGGGGGG..GGG.......GGG.......GG........GGGGGGG...GGGGGGGGGGGGGG......GGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGG.....GGG.......GGGGGGGGGGGGGGGGGGG.GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGGGGGGGGGG.....GGGGG.....GGGGGGGGG.GGG.......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -97,13 +83,6 @@
     "D | Rota 2 | Girls": "10",
     "D | MR 1 | Boys": "1",
     "D | MR 1 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.......GGGGGGG...GGGGG.....GGGGG.....GGG.......GGGGG.....GGGGGGGGG.GGGGGGGGGGGGGGGGGGGGGGGGGG....GGGGG.....GGGGGGGG..GGGGGGGGGGGGGGGGGGGGGGG.......GGGGGGGG..GGGGGGG...G.........GGGGGG....GGGGG.....GGG.......GGGGGGGGG.GGGGGGG...GG........GGGGGGGGG.GGGGGGGGG.GGGGGG....GGGGGGGGGGG.........GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -140,13 +119,6 @@
     "E | MR 1 | Girls": "5",
     "E | MR 2 | Boys": "10",
     "E | MR 2 | Girls": "9"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGG.GGGGGGGG..GGGG......GGG.......GGGGGGGG..G.........GGGGGGG...GGGGGGGGG.GGGGGG....GGGGGGG...GGGGGGGGG.GGGG......GGGGG.....G.........GGG.......GGGGGGGGGGGGGGGGG...GGGGGGG...GGG.......GGGGGGGGGGGGGGGGGGGGGGGGGGG...GGGG......GGG.......GGGGGG....GGGGGG....GGG.......GGGGG.....GGGGGGGGGGGGGGGGGGG.",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -179,13 +151,6 @@
     "F | MR 1 | Girls": "3",
     "F | MR 2 | Boys": "2",
     "F | MR 2 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 1,
-    "bubbles": "G.........GGGGGGG...G.........G.........GGGGGGGGG.GGGGGG....GGGG......GGGGG.....G.........GGG.......GGGG......GGGGGGGGGGGGG.......GGGGGG....GGG.......GG........GGG.......GGGGGGG...GGGGGGGG..GGGG......GGGGGGGGG.GGGGGGGG..GGGGG.....GGG.......GG........GGOGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -200,13 +165,6 @@
     "G | Fear of adverse effect": "4",
     "G | Other": "8",
     "G | Caregiver refusal": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGG.....GGG.........GGGGGGGGG...G...........GGGGGGGGG...GGGG........GGGGGGGG....GGGGGGGG....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -219,13 +177,6 @@
     "B | Children vaccinated | Girls | 12-23m": "10",
     "B | Children vaccinated | Boys | 24-59m": "9",
     "B | Children vaccinated | Girls | 24-59m": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GG............................GGGGGGGG......................GG............................GGGGGGGGGG....................GGGGGGGGG.....................GGG...........................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -262,13 +213,6 @@
     "C | Rota 1 | Girls": "3",
     "C | Rota 2 | Boys": "4",
     "C | Rota 2 | Girls": "4"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG....GGGGGGGGG.GGGGGGGGGGGGGGG.....G.........GGGGGGG...GGGGGGGGG.GGGG......GGGGGG....GGGGGGG...GGGGGG....GGGGGG....GGGGGGGGG.GGGGGGGG..GGGGG.....GGGGG.....GGGGGGG...GGGGGGGGGGGGGG......GGGGGGGGG.GGGGGGGGG.GG........GGGG......GGGGGGGGG.GGGGGGG...G.........GG........GGG.......GGGG......GGGG......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -305,13 +249,6 @@
     "D | Rota 2 | Girls": "4",
     "D | MR 1 | Boys": "6",
     "D | MR 1 | Girls": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGGGGGGGGGGGGGGGGGGGG...GG........GGGG......GG........GGGGGGG...GGG.......GGGGGG....GGGGGGG...GGGG......GGG.......GGGG......GGGGGGGGGGGGGGGG....GGG.......GGGGGGGGGGGGGGGGGGGGGG........GGG.......GGGGGG....GGGGGG....GGGGGGGGGGGGGGGGGGG.GGGGG.....GG........G.........GGGG......GGGGGG....GGGGG.....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -348,13 +285,6 @@
     "E | MR 1 | Girls": "5",
     "E | MR 2 | Boys": "8",
     "E | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG..GG........GGGGGGGG..GGGGG.....GGGGGGGG..GGGGG.....GGGG......G.........GGGGGGG...GGGGGGG...GGGG......GGGGGG....GGGGGGGGG.GGGG......GGGG......GGGGGG....GG........GGGGG.....GGGG......GGGGGG....GGGGG.....GGGGGGGGGGGGGGG.....GGG.......GGGGGGGG..GGGGGGGGG.GG........GGGGG.....GGGGGGGG..G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -387,13 +317,6 @@
     "F | MR 1 | Girls": "10",
     "F | MR 2 | Boys": "6",
     "F | MR 2 | Girls": "4"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG....GGGG......GGGGGG....GGG.......GGGGGG....GGGGGGGGG.GGGGGG....GGG.......GGGGGG....GGGGGGGGGGGG........GGGGGGGG..GGGGG.....GGGGG.....G.........G.........GGGGGGGGG.GGG.......G.........G.........GGGGGGGGGGGGGGGGG...GGGGG.....GGGGGGGGGGGGGGGG....GGGG......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -408,13 +331,6 @@
     "G | Fear of adverse effect": "3",
     "G | Other": "5",
     "G | Caregiver refusal": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.........GGG.........GGGG........GGGGGGG.....GG..........GGG.........GGGGG.......GGGGGGGGGG..",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -427,13 +343,6 @@
     "B | Children vaccinated | Girls | 12-23m": "7",
     "B | Children vaccinated | Boys | 24-59m": "2",
     "B | Children vaccinated | Girls | 24-59m": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGG.....................GGGGGG........................GGGGGGGGGG....................GGGGGGG.......................GG............................G.............................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -470,13 +379,6 @@
     "C | Rota 1 | Girls": "2",
     "C | Rota 2 | Boys": "4",
     "C | Rota 2 | Girls": "6"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGG...GGGG......GGGGGGGGGGGGGGGG....G.........GGGG......GGGGGGGGG.GG........GGGGGGG...G.........GGGGGG....GGG.......GGG.......GGGGGGGG..GGGGGGGGGGGGGG......GGGGG.....GGGG......GGGGGGG...GGGGG.....GG........GGGGG.....GGGGGGGG..GGGGG.....GGGGGG....GGG.......GGGG......GG........GGGG......GGGGGG....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -513,13 +415,6 @@
     "D | Rota 2 | Girls": "5",
     "D | MR 1 | Boys": "7",
     "D | MR 1 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGGGGGGGGG....GGGGGGGGG.G.........GGG.......G.........GGG.......G.........G.........GGGGG.....GGGGGGGGG.GG........GGGGG.....GGGGGGG...GG........G.........GGGG......GGGG......GGGGG.....GGGGGGGG..GGGGG.....GGGGGG....GGGGGGGG..GGGGGGG...GGGGGGGGG.GGGG......GGGGGGG...GGGGG.....GGGGGGG...GGGGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -556,13 +451,6 @@
     "E | MR 1 | Girls": "8",
     "E | MR 2 | Boys": "4",
     "E | MR 2 | Girls": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.......GGGGGGGG..GGG.......GGGGGGGGG.GG........GGGGGG....GGGG......GG........GGGGGGGGG.GGGGGGGGGGGGGGGGGGG.GGGG......GGGGGGG...GGGGGGG...GGGGGGG...GGGGG.....G.........GGGGGGG...G.........GGG.......GGGGGGGGGGG.........G.........GGGGGGG...GGG.......GGGGG.....GGG.......GGGGGGGG..GGGG......GGGGG.....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -595,13 +483,6 @@
     "F | MR 1 | Girls": "3",
     "F | MR 2 | Boys": "9",
     "F | MR 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GG........GGGGGG....GG........GGGGGGGGG.GGGGGGG...GGGGGG....GGGGGGG...GGGG......GGGGGGGG..GGGGGGGG..GGGGGGG...G.........GGGGGGGG..GGGGGG....GGGGG.....GG........GGGGGG....G.........GGG.......GGG.......GGG.......GGGGGGG...GGGG......GGG.......GGGGGGGGG.GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -616,13 +497,6 @@
     "G | Fear of adverse effect": "10",
     "G | Other": "3",
     "G | Caregiver refusal": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GG..........GGGGGGG.....GGGGGG......GGGGG.......GGG.........GGGGGGGGGG..GGG.........GGGGGGGG....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -635,13 +509,6 @@
     "B | Children vaccinated | Girls | 12-23m": "2",
     "B | Children vaccinated | Boys | 24-59m": "5",
     "B | Children vaccinated | Girls | 24-59m": "7"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG........................GGGGGGGG......................GGGGGGGGGG....................GG............................GGGGG.........................GGGGGGG.......................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -678,56 +545,6 @@
     "C | Rota 1 | Girls": "2",
     "C | Rota 2 | Boys": "8",
     "C | Rota 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGG...GGGGGG....GGG.......GGGGG.....GGGGGG....GGGGGGGGG.GGGGGGGGGGGGG.......GGGGGGG...GGGGGGG...GGGGGG....G.........GGGGGGGG..GGGGGGGG..GGGG......G.........GGGG......GGGGG.....G.........GGGGGGGGGGGGGGGGGGG.GGGG......GGGG......GGGG......GGGGGGGG..GGGGGGGGG.G.........GG........GGGGGGGG..GG........",
-    "matchesGroundTruth": true
-   }
-  },
-  {
-   "file": "sample-04-D.png",
-   "section": "D",
-   "values": {
-    "D | BCG | Boys": "2",
-    "D | BCG | Girls": "6",
-    "D | OPV 1 | Boys": "6",
-    "D | OPV 1 | Girls": "3",
-    "D | OPV 2 | Boys": "10",
-    "D | OPV 2 | Girls": "9",
-    "D | OPV 3 | Boys": "1",
-    "D | OPV 3 | Girls": "7",
-    "D | IPV 1 | Boys": "3",
-    "D | IPV 1 | Girls": "10",
-    "D | IPV 2 | Boys": "2",
-    "D | IPV 2 | Girls": "1",
-    "D | Penta 1 | Boys": "8",
-    "D | Penta 1 | Girls": "8",
-    "D | Penta 2 | Boys": "2",
-    "D | Penta 2 | Girls": "1",
-    "D | Penta 3 | Boys": "4",
-    "D | Penta 3 | Girls": "10",
-    "D | PCV 1 | Boys": "9",
-    "D | PCV 1 | Girls": "5",
-    "D | PCV 2 | Boys": "5",
-    "D | PCV 2 | Girls": "8",
-    "D | PCV 3 | Boys": "3",
-    "D | PCV 3 | Girls": "1",
-    "D | Rota 1 | Boys": "5",
-    "D | Rota 1 | Girls": "2",
-    "D | Rota 2 | Boys": "6",
-    "D | Rota 2 | Girls": "4",
-    "D | MR 1 | Boys": "5",
-    "D | MR 1 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GG........GGGGGG....GGGGGG....GGG.......GGGGGGGGGGGGGGGGGGG.G.........GGGGGGG...GGG.......GGGGGGGGGGGG........G.........GGGGGGGG..GGGGGGGG..GG........G.........GGGG......GGGGGGGGGGGGGGGGGGG.GGGGG.....GGGGG.....GGGGGGGG..GGG.......G.........GGGGG.....GG........GGGGGG....GGGG......GGGGG.....GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -764,13 +581,6 @@
     "E | MR 1 | Girls": "8",
     "E | MR 2 | Boys": "5",
     "E | MR 2 | Girls": "4"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGG.G.........GGGGGGGG..GGGGG.....GGGGGGG...GGGGG.....G.........GGGGGG....GGGGGGGGGGGGGGGGGG..GGGGG.....GG........GGG.......GGGGGGG...GGGG......GGGGGG....GGGGGGG...GGGGGGG...GGGGG.....GGG.......GGG.......GGGGG.....GG........GGG.......GGG.......GGGG......GGGGG.....GGGGGGGG..GGGGG.....GGGG......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -803,13 +613,6 @@
     "F | MR 1 | Girls": "9",
     "F | MR 2 | Boys": "2",
     "F | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGGGGGGG......GGGGGGGGGGGGGGGG....GGGGG.....GGGGGGGGGGGGGGGGGGG.GGGGGGGGGGG.........GGGGGG....GG........GG........G.........G.........GGGGGGGGG.GGGGGGGG..GGGG......GG........GGGGGG....GGGGGGGGG.GGGG......GGGGGGGG..GGGG......GGGGGGGGG.GG........G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -824,13 +627,6 @@
     "G | Fear of adverse effect": "5",
     "G | Other": "4",
     "G | Caregiver refusal": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG......GG..........GGG.........GGGGG.......GGGGGG......GGGGG.......GGGG........GGG.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -843,13 +639,6 @@
     "B | Children vaccinated | Girls | 12-23m": "4",
     "B | Children vaccinated | Boys | 24-59m": "7",
     "B | Children vaccinated | Girls | 24-59m": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGG..........................GGGGGGGGG.....................GGGGG.........................GGGG..........................GGGGGGG.......................GGG...........................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -886,56 +675,6 @@
     "C | Rota 1 | Girls": "2",
     "C | Rota 2 | Boys": "7",
     "C | Rota 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGG......G.........GGG.......GGGGGG....GGG.......GGGGGGGGGGGGGGGGGGGGGGGGGGGGG.GG........GG........GGGGGGGGGGGGGGGG....GGGG......G.........GGG.......GGG.......GGGGGGGG..GGG.......GGG.......GG........GGGGGGGG..GGGGGGGGG.GG........GGGGGGGGG.GGGGGG....GGGGGGGG..GGGGGG....GG........GGGGGGG...GG........",
-    "matchesGroundTruth": true
-   }
-  },
-  {
-   "file": "sample-05-D.png",
-   "section": "D",
-   "values": {
-    "D | BCG | Boys": "1",
-    "D | BCG | Girls": "7",
-    "D | OPV 1 | Boys": "3",
-    "D | OPV 1 | Girls": "2",
-    "D | OPV 2 | Boys": "5",
-    "D | OPV 2 | Girls": "4",
-    "D | OPV 3 | Boys": "4",
-    "D | OPV 3 | Girls": "1",
-    "D | IPV 1 | Boys": "3",
-    "D | IPV 1 | Girls": "2",
-    "D | IPV 2 | Boys": "5",
-    "D | IPV 2 | Girls": "10",
-    "D | Penta 1 | Boys": "10",
-    "D | Penta 1 | Girls": "1",
-    "D | Penta 2 | Boys": "3",
-    "D | Penta 2 | Girls": "2",
-    "D | Penta 3 | Boys": "3",
-    "D | Penta 3 | Girls": "4",
-    "D | PCV 1 | Boys": "4",
-    "D | PCV 1 | Girls": "2",
-    "D | PCV 2 | Boys": "4",
-    "D | PCV 2 | Girls": "1",
-    "D | PCV 3 | Boys": "4",
-    "D | PCV 3 | Girls": "1",
-    "D | Rota 1 | Boys": "5",
-    "D | Rota 1 | Girls": "4",
-    "D | Rota 2 | Boys": "9",
-    "D | Rota 2 | Girls": "10",
-    "D | MR 1 | Boys": "9",
-    "D | MR 1 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "G.........GGGGGGG...GGG.......GG........GGGGG.....GGGG......GGGG......G.........GGG.......GG........GGGGG.....GGGGGGGGGGGGGGGGGGGGG.........GGG.......GG........GGG.......GGGG......GGGG......GG........GGGG......G.........GGGG......G.........GGGGG.....GGGG......GGGGGGGGG.GGGGGGGGGGGGGGGGGGG.GGGGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -972,13 +711,6 @@
     "E | MR 1 | Girls": "3",
     "E | MR 2 | Boys": "7",
     "E | MR 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGG.....GGGG......GGGGGGGGGGG.........GGG.......GGGGGGGGG.GGGGGG....GGGGGGG...GGG.......GGGGGGGGGGGG........G.........GG........GGGGGGGGGGGGGGGGGG..GG........GGGGGGGGGGGGGG......GGGGG.....GGGGGGG...GGGGGGG...GGGG......GGG.......GGGG......GGGGGGGGGGGGGGG.....GGGGGGGG..GGG.......GGGGGGG...GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1011,13 +743,6 @@
     "F | MR 1 | Girls": "3",
     "F | MR 2 | Boys": "4",
     "F | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGGGGGGGGGG...GGGG......GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.....GGGGG.....GGGGGGGGG.G.........G.........GGGGGGGGG.GGGGG.....GGGGGGGGGGGGGG......GGGGGGGGG.GG........GGGGGGG...GGG.......GG........GGGGGGGG..G.........GGGGGGGGGGGGG.......GGGG......G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1032,13 +757,6 @@
     "G | Fear of adverse effect": "4",
     "G | Other": "4",
     "G | Caregiver refusal": "4"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGG.....GGGGGGGGG...GGG.........GGGG........GGGGGGG.....GGGG........GGGG........GGGG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1051,13 +769,6 @@
     "B | Children vaccinated | Girls | 12-23m": "7",
     "B | Children vaccinated | Boys | 24-59m": "1",
     "B | Children vaccinated | Girls | 24-59m": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGG.........................GGGGGGGG......................GG............................GGGGGGG.......................G.............................GGGGG.........................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1094,13 +805,6 @@
     "C | Rota 1 | Girls": "2",
     "C | Rota 2 | Boys": "5",
     "C | Rota 2 | Girls": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 1,
-    "bubbles": "G.........GG........G.........GG........G.........GGGGGGGGG.GGGG......GGG.......GGGGG.....GGGG......GGGGGGGGG.GGGGGGG...GGGGGG....GG........GG........GOGGG.....GGG.......GGGGGGGGG.GGGGGGG...GGGGGGGGG.GG........GGGGGGGGGGGGG.......GGG.......GGGGGGG...GGGGGGGG..GGGGGGGGGGGG........GGGGG.....GGGGG.....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1137,13 +841,6 @@
     "D | Rota 2 | Girls": "10",
     "D | MR 1 | Boys": "10",
     "D | MR 1 | Girls": "6"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGG.....GGGGGGG...GGGGGGG...GG........GG........GG........GGGGG.....GG........G.........GGGG......GGo.......GGGGG.....GG........GGGGGGG...GGGGGG....GGGGGG....GGGG......G.........GGGG......GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGG...GGGG......GGGGGGGGGGGGGGGGGGGGGGGGG.....GGGGGGGGGGGGGGGGGGGGGGGGGG....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1180,13 +877,6 @@
     "E | MR 1 | Girls": "8",
     "E | MR 2 | Boys": "7",
     "E | MR 2 | Girls": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG..GGGGGGGG..GGG.......GGGGG.....GGGGG.....GGG.......GGGGGGGG..GGGGGGG...GGG.......GGGGGGGG..GGGGGG....GGGG......GGG.......GGG.......GGGGGGGG..GGGG......GGG.......GGGGG.....GGGGGGGG..GGGGGGGGG.GGGGGGGGGGG.........GGGGGGGGGGGGGGGGG...GGGGGG....GGGGGGGG..GGGGGG....GGGGGGGG..GGGGGGG...GGG.......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1219,13 +909,6 @@
     "F | MR 1 | Girls": "8",
     "F | MR 2 | Boys": "7",
     "F | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG..GGGGGGG...GGG.......GGGGGG....GGGGGGG...GGGGGGGGG.GGGGGG....G.........GGGGGGGGG.GGGGGGGGGGGGGGGGGGG.GGGGGGGG..GGG.......GGGGGG....GGGGGGGG..GGGGGGGG..GGG.......GGGGGGG...GGGG......GGGGGGG...GGGGGG....GGGGGGG...GGGGGGGG..GGGGGGGG..GGGGGGG...G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1240,13 +923,6 @@
     "G | Fear of adverse effect": "3",
     "G | Other": "4",
     "G | Caregiver refusal": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG....GGGGGGGGGG..GGGG........GGGGGGGG....GGGGGG......GGG.........GGGG........GGG.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1259,13 +935,6 @@
     "B | Children vaccinated | Girls | 12-23m": "7",
     "B | Children vaccinated | Boys | 24-59m": "9",
     "B | Children vaccinated | Girls | 24-59m": "7"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGG..........................G.............................GGGG..........................GGGGGGG.......................GGGGGGGGG.....................GGGGGGG.......................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1302,56 +971,6 @@
     "C | Rota 1 | Girls": "9",
     "C | Rota 2 | Boys": "9",
     "C | Rota 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "G.........GGGGGGGGG.GG........GGGGGG....GGGGGG....GGGGGGGGG.GGGGGGGG..GGGGGG....GGGGGGGGGGG.........GGGGGGGG..GGGG......GGGG......GGGGGGGGGGGGGGGGG...GGGG......GGGG......GGGGGGGG..GGGGGGGG..GGGG......GGGGG.....GGGGG.....GGG.......GGGGGGGGG.GGGGGGGGGGGGGG......GGGGGG....GGGGGGGGG.GGGGGGGGG.GG........",
-    "matchesGroundTruth": true
-   }
-  },
-  {
-   "file": "sample-07-D.png",
-   "section": "D",
-   "values": {
-    "D | BCG | Boys": "5",
-    "D | BCG | Girls": "2",
-    "D | OPV 1 | Boys": "3",
-    "D | OPV 1 | Girls": "1",
-    "D | OPV 2 | Boys": "9",
-    "D | OPV 2 | Girls": "2",
-    "D | OPV 3 | Boys": "6",
-    "D | OPV 3 | Girls": "5",
-    "D | IPV 1 | Boys": "1",
-    "D | IPV 1 | Girls": "2",
-    "D | IPV 2 | Boys": "4",
-    "D | IPV 2 | Girls": "7",
-    "D | Penta 1 | Boys": "3",
-    "D | Penta 1 | Girls": "9",
-    "D | Penta 2 | Boys": "1",
-    "D | Penta 2 | Girls": "1",
-    "D | Penta 3 | Boys": "4",
-    "D | Penta 3 | Girls": "8",
-    "D | PCV 1 | Boys": "5",
-    "D | PCV 1 | Girls": "9",
-    "D | PCV 2 | Boys": "1",
-    "D | PCV 2 | Girls": "7",
-    "D | PCV 3 | Boys": "9",
-    "D | PCV 3 | Girls": "4",
-    "D | Rota 1 | Boys": "5",
-    "D | Rota 1 | Girls": "8",
-    "D | Rota 2 | Boys": "8",
-    "D | Rota 2 | Girls": "9",
-    "D | MR 1 | Boys": "8",
-    "D | MR 1 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGG.....GG........GGG.......G.........GGGGGGGGG.GG........GGGGGG....GGGGG.....G.........GG........GGGG......GGGGGGG...GGG.......GGGGGGGGG.G.........G.........GGGG......GGGGGGGG..GGGGG.....GGGGGGGGG.G.........GGGGGGG...GGGGGGGGG.GGGG......GGGGG.....GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGGG..GGGGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1388,13 +1007,6 @@
     "E | MR 1 | Girls": "6",
     "E | MR 2 | Boys": "7",
     "E | MR 2 | Girls": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGG.....G.........GGGGGGGGGGGGGGGGGG..GG........G.........GGGGGG....GGGGGGGG..G.........GGGGGGGGG.GGGGGGGGGGGG........GGGGGGG...GGGGGGG...GGGGGGGGG.GGGGGGGG..GGGGGG....G.........GGG.......GGGGGGGGGGGGGGGGG...GGG.......GGGGGGGGG.GG........GG........GGGGGGG...GGGGGGG...GGGGGG....GGGGGGG...GGGGG.....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1427,13 +1039,6 @@
     "F | MR 1 | Girls": "5",
     "F | MR 2 | Boys": "10",
     "F | MR 2 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.......G.........GGGG......GGG.......GG........GGGGGG....GGGGG.....G.........GGGGGGG...G.........GG........GGGGGGGG..GGGGGGGGGGGGGGGGG...GGGG......GGGGGG....GGGGGGG...GGGGGGGGG.GGGGGGGG..GGGGGG....GGGGGGG...GGGGGGGG..GGGG......GGGGG.....GGGGGGGGGGGGGGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1448,13 +1053,6 @@
     "G | Fear of adverse effect": "10",
     "G | Other": "5",
     "G | Caregiver refusal": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG....GGGG........G...........GGGGGGGGGG..GG..........GGGGGGGGGG..GGGGG.......GG..........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1467,13 +1065,6 @@
     "B | Children vaccinated | Girls | 12-23m": "7",
     "B | Children vaccinated | Boys | 24-59m": "3",
     "B | Children vaccinated | Girls | 24-59m": "6"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG......................GGGGGGGGGG....................GGGGGG........................GGGGGGG.......................GGG...........................GGGGGG........................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1510,13 +1101,6 @@
     "C | Rota 1 | Girls": "7",
     "C | Rota 2 | Boys": "8",
     "C | Rota 2 | Girls": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 5,
-    "bubbles": "GGGGG.....GGGGGGGGGGGGGGG.....GGG.......GG........GGGGG.....GGGGGGGG..G.........GGGGGGG...GGGGGGGGG.GGGGGGGGGGGG........GG........GGGG......GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGGGG.GG........GGGGG.....GGGGG.....G.........GGGGGGGG..GGGGGGG...GGGGGGG...GGG.......G.........OOOOOGG...GGGGGGGG..GGGGGGGG..",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1553,13 +1137,6 @@
     "D | Rota 2 | Girls": "1",
     "D | MR 1 | Boys": "3",
     "D | MR 1 | Girls": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 1,
-    "bubbles": "GGGGGGGGGGG.........GGG.......GGGGGGGG..GGGGGGG...GGGGGGG...GGGG......GGGGGG....G.........GGGGGGGGG.GGGGGGGGG.GGG.......GG........GGGGGGGGG.GGGGGG....GGGGG.....GGGGGGGG..GGGGGG....GGGGG.....GGGGGGGGGGGGGGGGGG..GGGGGGGG..G.........GGGGGGG...GGGGGGGG..GG........GGGGG..oo.Ooo.......GGG.......GGGGGGGG..",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1596,13 +1173,6 @@
     "E | MR 1 | Girls": "4",
     "E | MR 2 | Boys": "6",
     "E | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 1,
-    "bubbles": "GGGGGGGG..GGG.......GGGGGG....GGGGGGG...GGGGGGG...G.........GG........GGGG......G.........GGGGGGGGGGGGGGGGGGG.GGGGG.....GG........GGGGGG....GGGG......GGGG......OGGGGGGGGGGGG.......GG........GGGGGGGGGGGGGGGGGGGGGGGGGGG...GG........G.........GGGGGGG...GGGGG.....GGGGG.....GGGG......GGGGGG....G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1635,13 +1205,6 @@
     "F | MR 1 | Girls": "7",
     "F | MR 2 | Boys": "5",
     "F | MR 2 | Girls": "5"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 3,
-    "bubbles": "GGGGGG....G.........GGGGGOGG..GGGGGG....GGGGGGGG..GG........GGGGOGGGOGGGGGGGG...GGGGGGGGGGGGGG......GGGGGGG...GGGGG.....GGGGG.....GGGG......GGGG...o..GGGGGGGGG.GGGGG.....GGG.......GGGGGGGGG.GG........GGGG......GGGGGGGGG.GGGGGGGGGGGGGGGGG...GGGGG.....GGGGG.....",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1656,13 +1219,6 @@
     "G | Fear of adverse effect": "4",
     "G | Other": "8",
     "G | Caregiver refusal": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGG.....GGGGGGGG....GGGGGGG.....GG..........GGGGG.......GGGG........GGGGGGGG....G...........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1675,13 +1231,6 @@
     "B | Children vaccinated | Girls | 12-23m": "4",
     "B | Children vaccinated | Boys | 24-59m": "1",
     "B | Children vaccinated | Girls | 24-59m": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "G.............................GGGGGGG.......................GGGGGGGGG.....................GGGG..........................G.............................GGGGGGGG......................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1718,13 +1267,6 @@
     "C | Rota 1 | Girls": "10",
     "C | Rota 2 | Boys": "2",
     "C | Rota 2 | Girls": "10"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 10,
-    "bubbles": "GGG.......GGG.......GGGGGGGGGGGGGG......GGGGG.....GGGGGGGGGGGGGG......GGGGGGG...GGGG......GG........GGGGGG....GGGG......GGGGGG....G.........GGGGG.....GG........G.........GGGGGGGGG.GGGG......GGGG......GG........GGGG......GGGGG.....G.........GGGGGGGGGGGGGGGG....GGGGGGOOOoOOOOGGGGGGGG........OOOGGGGGGG",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1761,13 +1303,6 @@
     "D | Rota 2 | Girls": "1",
     "D | MR 1 | Boys": "2",
     "D | MR 1 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG..GGG.......GGGGGGGGGGGGGGG.....G.........GGG.......GGGGGGGG..GGGGG.....GG........GGGGGG....GG........GGGGGG....GGGGGG....GGGGGGG...GGGGGG....G.........GGG.......GGG.......GGGGGGGG..GGGGGGG...GGGGGGGGGGG.........G.........GG........GGGG......G.........GG........G.........GG........GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1804,13 +1339,6 @@
     "E | MR 1 | Girls": "8",
     "E | MR 2 | Boys": "4",
     "E | MR 2 | Girls": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 2,
-    "bubbles": "GGGG......GGGGGGG...G.........GG........GG........GGGGGGGGGGGGGGGGG...GG........G.........GGGG......GGGG......GG........GGGGGG....GGGGGGGG..GGGG......GGGGGGGGGGGGGGGGGG..GG........G.........GGGGGGOG..GGGG......GGGGGG....GGGGG.....GG........G.........GGGGGOGGGGGGGGGGGG..GGGGGGGG..GGGG......GGG.......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1843,13 +1371,6 @@
     "F | MR 1 | Girls": "7",
     "F | MR 2 | Boys": "3",
     "F | MR 2 | Girls": "8"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 6,
-    "bubbles": "GGGGG.....G.........GGGG......GGG.......GGG.......GGGG......GGGGGGGG..GGGGG.....GGGGGGGGGGGGGGGG....GGGGG.....GGGG......GGGGGG....GGGGG.....GG........GGGG......G.........GGGGGG....G.........G.........GGGGGGGGG.GGGGG.....GGGGG.....GGGGGGG...GGG.......OOOOOOGG..",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1864,13 +1385,6 @@
     "G | Fear of adverse effect": "2",
     "G | Other": "10",
     "G | Caregiver refusal": "3"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG......GGG.........GGG.........GGG.........GGG.........GG..........GGGGGGGGGG..GGG.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1883,13 +1397,6 @@
     "B | Children vaccinated | Girls | 12-23m": "7",
     "B | Children vaccinated | Boys | 24-59m": "3",
     "B | Children vaccinated | Girls | 24-59m": "6"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGG......................GGGGG.........................GGGGG.........................GGGGGGG.......................GGG...........................GGGGGG........................",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1926,13 +1433,6 @@
     "C | Rota 1 | Girls": "6",
     "C | Rota 2 | Boys": "6",
     "C | Rota 2 | Girls": "4"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGGGGGGGGGGGGGGG.GGGGG.....GGGGGGGGGGGGG.......G.........GGGGGG....GGGGG.....G.........GGGGGGGGGGGG........GGGGGGGGGGGGGGGGG...GGGG......GGGGGGG...GGGGGG....GGG.......GGGGGG....GGGGGG....GGG.......GGGGGGG...GGGGGGGG..GGGGGGG...GGGGGGGGG.GG........GGGGG.....G.........GGGGGG....GGGGGG....GGGG......",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -1969,13 +1469,6 @@
     "D | Rota 2 | Girls": "9",
     "D | MR 1 | Boys": "1",
     "D | MR 1 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 2,
-    "bubbles": "GGGG......GGG.......GG........GGG.......GGGGGGGGGGGG........GGGG......G.........GG........GGG.......GGGGGG....GGGGGG....GGGGGGGGGGGGGGGG....GGGGGGG...GGGGGGGG..GGG.......GGGGG.....GGGGGGGGGGGGGGGG....GGGG......GGGGGG....G.........GG........GGGG......GGGGGGGOGOG.........GGGGGGGGG.G.........G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -2012,13 +1505,6 @@
     "E | MR 1 | Girls": "7",
     "E | MR 2 | Boys": "8",
     "E | MR 2 | Girls": "1"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGGGGG....GGGGGGG...GG........GGGG......GGGGGG....GG........GG........GGGGGGGGGGG.........GG........G.........GGGG......GGGG......GGGGG.....GGGGGGGGG.GG........GG........GGGGG.....GGGGG.....G.........GGGGG.....GGGGGGG...G.........GGGGGGG...GGGGGGG...GGGGGGGGGGGGGGGGGG..GGGGGGG...GGGGGGGG..G.........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -2051,13 +1537,6 @@
     "F | MR 1 | Girls": "2",
     "F | MR 2 | Boys": "9",
     "F | MR 2 | Girls": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 2,
-    "bubbles": "GGGG......GGGGGGGGGGGGGGG.....GGGGG.....G.........GGGGG.....GGGOG.....GGGGGGGGGGGG........GGOGGG....GGGGGGGGGGG.........G.........G.........GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGGGGGGGGGGGGGG.GGGGGGGG..GGGG......G.........GGGGGGGGG.GG........GGGGGGGGG.GG........",
-    "matchesGroundTruth": true
    }
   },
   {
@@ -2072,13 +1551,114 @@
     "G | Fear of adverse effect": "9",
     "G | Other": "6",
     "G | Caregiver refusal": "2"
-   },
-   "reference": {
-    "status": "ok",
-    "upsideDown": false,
-    "orange": 0,
-    "bubbles": "GGG.........G...........GGGGGG......GGGGGGGGGG..GGGG........GGGGGGGGG...GGGGGG......GG..........",
-    "matchesGroundTruth": true
+   }
+  },
+  {
+   "file": "phone-01-C.png",
+   "section": "C",
+   "values": {
+    "C | BCG | Boys": "10",
+    "C | BCG | Girls": "9",
+    "C | OPV 0 | Boys": "5",
+    "C | OPV 0 | Girls": "10",
+    "C | OPV 1 | Boys": "3",
+    "C | OPV 1 | Girls": "1",
+    "C | OPV 2 | Boys": "6",
+    "C | OPV 2 | Girls": "5",
+    "C | OPV 3 | Boys": "1",
+    "C | OPV 3 | Girls": "10",
+    "C | IPV 1 | Boys": "2",
+    "C | IPV 1 | Girls": "10",
+    "C | IPV 2 | Boys": "7",
+    "C | IPV 2 | Girls": "4",
+    "C | Penta 1 | Boys": "7",
+    "C | Penta 1 | Girls": "6",
+    "C | Penta 2 | Boys": "3",
+    "C | Penta 2 | Girls": "6",
+    "C | Penta 3 | Boys": "6",
+    "C | Penta 3 | Girls": "3",
+    "C | PCV 1 | Boys": "7",
+    "C | PCV 1 | Girls": "8",
+    "C | PCV 2 | Boys": "7",
+    "C | PCV 2 | Girls": "9",
+    "C | PCV 3 | Boys": "2",
+    "C | PCV 3 | Girls": "5",
+    "C | Rota 1 | Boys": "1",
+    "C | Rota 1 | Girls": "6",
+    "C | Rota 2 | Boys": "6",
+    "C | Rota 2 | Girls": "4"
+   }
+  },
+  {
+   "file": "phone-02-D.png",
+   "section": "D",
+   "values": {
+    "D | BCG | Boys": "4",
+    "D | BCG | Girls": "3",
+    "D | OPV 1 | Boys": "2",
+    "D | OPV 1 | Girls": "3",
+    "D | OPV 2 | Boys": "10",
+    "D | OPV 2 | Girls": "2",
+    "D | OPV 3 | Boys": "4",
+    "D | OPV 3 | Girls": "1",
+    "D | IPV 1 | Boys": "2",
+    "D | IPV 1 | Girls": "3",
+    "D | IPV 2 | Boys": "6",
+    "D | IPV 2 | Girls": "6",
+    "D | Penta 1 | Boys": "10",
+    "D | Penta 1 | Girls": "6",
+    "D | Penta 2 | Boys": "7",
+    "D | Penta 2 | Girls": "8",
+    "D | Penta 3 | Boys": "3",
+    "D | Penta 3 | Girls": "5",
+    "D | PCV 1 | Boys": "10",
+    "D | PCV 1 | Girls": "6",
+    "D | PCV 2 | Boys": "4",
+    "D | PCV 2 | Girls": "6",
+    "D | PCV 3 | Boys": "1",
+    "D | PCV 3 | Girls": "2",
+    "D | Rota 1 | Boys": "4",
+    "D | Rota 1 | Girls": "10",
+    "D | Rota 2 | Boys": "1",
+    "D | Rota 2 | Girls": "9",
+    "D | MR 1 | Boys": "1",
+    "D | MR 1 | Girls": "1"
+   }
+  },
+  {
+   "file": "phone-03-E.png",
+   "section": "E",
+   "values": {
+    "E | OPV 1 | Boys": "6",
+    "E | OPV 1 | Girls": "7",
+    "E | OPV 2 | Boys": "2",
+    "E | OPV 2 | Girls": "4",
+    "E | OPV 3 | Boys": "6",
+    "E | OPV 3 | Girls": "2",
+    "E | IPV 1 | Boys": "2",
+    "E | IPV 1 | Girls": "10",
+    "E | IPV 2 | Boys": "1",
+    "E | IPV 2 | Girls": "2",
+    "E | Penta 1 | Boys": "1",
+    "E | Penta 1 | Girls": "4",
+    "E | Penta 2 | Boys": "4",
+    "E | Penta 2 | Girls": "5",
+    "E | Penta 3 | Boys": "9",
+    "E | Penta 3 | Girls": "2",
+    "E | PCV 1 | Boys": "2",
+    "E | PCV 1 | Girls": "5",
+    "E | PCV 2 | Boys": "5",
+    "E | PCV 2 | Girls": "1",
+    "E | PCV 3 | Boys": "5",
+    "E | PCV 3 | Girls": "7",
+    "E | Rota 1 | Boys": "1",
+    "E | Rota 1 | Girls": "7",
+    "E | Rota 2 | Boys": "7",
+    "E | Rota 2 | Girls": "10",
+    "E | MR 1 | Boys": "8",
+    "E | MR 1 | Girls": "7",
+    "E | MR 2 | Boys": "8",
+    "E | MR 2 | Girls": "1"
    }
   }
  ]

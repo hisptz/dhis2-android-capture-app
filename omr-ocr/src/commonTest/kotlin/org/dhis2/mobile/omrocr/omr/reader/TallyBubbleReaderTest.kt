@@ -17,7 +17,7 @@ class TallyBubbleReaderTest {
 
     @Test
     fun `the RI bands have the measured sizes`() {
-        assertEquals(listOf(113, 220, 140, 172), reader.bandSizes)
+        assertEquals(listOf(253, 132, 140, 172), reader.bandSizes)
     }
 
     @Test
@@ -41,7 +41,7 @@ class TallyBubbleReaderTest {
         val read = reader.read(SyntheticSection(sectionB).image(), sectionB)
 
         read.bubbles.forEach { bubble ->
-            assertEquals(1.0, bubble.score, 0.01)
+            assertEquals(0.0, bubble.score, 0.01)
             assertFalse(bubble.counted)
             assertFalse(bubble.unsure)
             assertFalse(bubble.far)
@@ -84,8 +84,8 @@ class TallyBubbleReaderTest {
     }
 
     @Test
-    fun `a faint mark near the threshold is counted but marked unsure`() {
-        val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 1, level = 184).image(), sectionB)
+    fun `a bubble with a small mark in the middle is counted but marked unsure`() {
+        val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 1, radius = 4.0).image(), sectionB)
 
         val bubble = read.bubbles.first()
         assertTrue(bubble.counted)
@@ -96,8 +96,8 @@ class TallyBubbleReaderTest {
     }
 
     @Test
-    fun `a fainter mark just above the threshold is not counted and not shown to check`() {
-        val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 1, level = 195).image(), sectionB)
+    fun `a bubble with an even smaller mark is not counted and not shown to check`() {
+        val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 1, radius = 3.0).image(), sectionB)
 
         val bubble = read.bubbles.first()
         assertFalse(bubble.counted)
@@ -105,6 +105,46 @@ class TallyBubbleReaderTest {
         assertFalse(bubble.toCheck)
         assertFalse(read.cells.first().toCheck)
         assertEquals(0, read.uncertainMarkCount)
+    }
+
+    @Test
+    fun `a bubble shaded in a hurry with a white middle is counted and sure`() {
+        val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 3, hollow = 5.0).image(), sectionB)
+
+        assertEquals(3, read.cells.first().count)
+        assertEquals(0, read.uncertainMarkCount)
+    }
+
+    @Test
+    fun `a bubble shaded in pencil is counted like one in pen`() {
+        val read =
+            reader.read(
+                SyntheticSection(sectionB).shade(cellIndex = 0, count = 4, level = SyntheticSection.PENCIL).image(),
+                sectionB,
+            )
+
+        assertEquals(4, read.cells.first().count)
+        assertEquals(0, read.uncertainMarkCount)
+    }
+
+    @Test
+    fun `a faint number printed inside an empty bubble is not a mark`() {
+        val read = reader.read(SyntheticSection(sectionB).printNumbers(cellIndex = 0).image(), sectionB)
+
+        assertEquals(0, read.cells.first().count)
+        assertTrue(read.bubbles.none { it.unsure })
+    }
+
+    @Test
+    fun `a dotted gray row is not a mark and does not hide one`() {
+        val read =
+            reader.read(
+                SyntheticSection(sectionB).dottedRow(cellIndex = 0).shade(cellIndex = 0, count = 2).image(),
+                sectionB,
+            )
+
+        assertEquals(2, read.cells.first().count)
+        assertTrue(read.bubbles.none { it.unsure })
     }
 
     @Test
@@ -159,14 +199,14 @@ class TallyBubbleReaderTest {
         val bigSpec =
             with(BubbleSpec.RI_V21) {
                 copy(
-                    innerRadius = innerRadius * SCALE,
+                    inkRadius = inkRadius * SCALE,
                     ringFrom = ringFrom * SCALE,
                     ringUntil = ringUntil * SCALE,
                     outsideFrom = outsideFrom * SCALE,
                     outsideUntil = outsideUntil * SCALE,
                     paperFrom = paperFrom * SCALE,
                     paperTo = paperTo * SCALE,
-                    readStep = (readStep * SCALE).roundToInt(),
+                    blurSigma = blurSigma * SCALE,
                     ringReach = (ringReach * SCALE).roundToInt(),
                     overlayRadius = overlayRadius * SCALE,
                 )
@@ -188,7 +228,7 @@ class TallyBubbleReaderTest {
 
     @Test
     fun `a reader built for one bubble spec refuses a section printed with another`() {
-        val other = sectionB.copy(bubbles = BubbleSpec.RI_V21.copy(shadedMax = 0.5))
+        val other = sectionB.copy(bubbles = BubbleSpec.RI_V21.copy(countedMin = 0.5))
 
         assertFailsWith<IllegalArgumentException> { reader.read(SyntheticSection(other).image(), other) }
     }

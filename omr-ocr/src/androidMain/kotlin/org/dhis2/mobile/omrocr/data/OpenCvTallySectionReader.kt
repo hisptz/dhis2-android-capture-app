@@ -11,18 +11,22 @@ import org.opencv.imgproc.Imgproc
 
 /** Feeds a section crop to the [TallyBubbleReader] at the section's work size. */
 internal object OpenCvTallySectionReader {
-    /**
-     * Reads [crop], the gray (CV_8UC1) section crop. Throws
-     * [org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException] when it can't be read safely.
-     * [crop] isn't changed; when [SectionRead.upsideDown] is true, the caller turns it for display.
-     */
+    /** Reads [crop], a gray section crop; throws [SectionNotReadableException] when it can't be read safely. */
     fun read(
         crop: Mat,
         section: PaperSection,
     ): SectionRead {
-        require(crop.type() == CvType.CV_8UC1) { "The crop must be 8-bit gray" }
         val reader = TallyBubbleReader(section.bubbles)
         reader.checkShape(crop.cols(), crop.rows(), section)
+        return reader.read(workImage(crop, section), section)
+    }
+
+    /** [crop], the gray (CV_8UC1) section crop, resized to exactly the section's work size. */
+    fun workImage(
+        crop: Mat,
+        section: PaperSection,
+    ): GrayImage {
+        require(crop.type() == CvType.CV_8UC1) { "The crop must be 8-bit gray" }
         val work = Mat()
         try {
             Imgproc.resize(
@@ -33,7 +37,7 @@ internal object OpenCvTallySectionReader {
                 0.0,
                 Imgproc.INTER_AREA,
             )
-            return reader.read(work.toGrayImage(), section)
+            return work.toGrayImage()
         } finally {
             work.release()
         }

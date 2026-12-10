@@ -5,21 +5,14 @@ import org.dhis2.mobile.omrocr.omr.model.FractionBox
 import org.dhis2.mobile.omrocr.omr.model.PaperSection
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
-/**
- * Counts the shaded bubbles of one tally section, for any form. Every form-specific number comes from
- * the [PaperSection] and its [BubbleSpec].
- *
- * A bubble's score is its median ink divided by the bright paper just around it, so light, shadow
- * and pen colour don't matter. The printed ring of each bubble is also looked for around its layout
- * position: a ring found far away means the crop is off there.
- *
- * Keeps sample buffers: create one per photo and don't share it between threads.
- */
+/** Counts the shaded bubbles of a section for any form; keeps buffers, so use one per photo and thread. */
 internal class TallyBubbleReader(
     private val spec: BubbleSpec,
 ) {
@@ -31,16 +24,16 @@ internal class TallyBubbleReader(
     }
 
     private val reach = ceil(max(spec.paperTo, spec.outsideUntil)).toInt()
-    private val inner = band { it <= spec.innerRadius }
+    private val inside = band { it <= spec.inkRadius }
     private val paper = band { it >= spec.paperFrom && it <= spec.paperTo }
     private val ring = band { it >= spec.ringFrom && it < spec.ringUntil }
     private val outside = band { it >= spec.outsideFrom && it < spec.outsideUntil }
-    private val readSearchDx = intArrayOf(0, spec.readStep, -spec.readStep, 0, 0)
-    private val readSearchDy = intArrayOf(0, 0, 0, spec.readStep, -spec.readStep)
-    private val innerBuffer = IntArray(inner.size)
     private val paperBuffer = IntArray(paper.size)
+    private val blurKernel = gaussianKernel(spec.blurSigma)
+    private var ringX = 0
+    private var ringY = 0
 
-    internal val bandSizes: List<Int> get() = listOf(inner.size, paper.size, ring.size, outside.size)
+    internal val bandSizes: List<Int> get() = listOf(inside.size, paper.size, ring.size, outside.size)
 
     /** Refuses a crop whose shape doesn't match [section]: it is another section, or turned sideways. */
     fun checkShape(
@@ -52,11 +45,7 @@ internal class TallyBubbleReader(
         if (abs(ratio - 1) > ASPECT_TOLERANCE) throw SectionNotReadableException(RefusalReason.WRONG_SHAPE)
     }
 
-    /**
-     * Reads [work], the crop resized to exactly the section's work size. Turns it upright first when
-     * it was photographed upside down. Throws [SectionNotReadableException] when the photo can't be
-     * read safely.
-     */
+    /** Reads [work] at the section's work size, turning it upright if needed. */
     fun read(
         work: GrayImage,
         section: PaperSection,
@@ -66,6 +55,7 @@ internal class TallyBubbleReader(
 
         val upsideDown = isUpsideDown(work, section.titleBox)
         val image = if (upsideDown) work.rotated180() else work
+        val blurred = image.blurred()
 
         val bubbles = ArrayList<BubbleRead>(section.bubbleCount)
         var farCount = 0
@@ -75,15 +65,21 @@ internal class TallyBubbleReader(
                 var cellToCheck = false
                 for (fy in cell.rowsY) {
                     for (fx in section.columnGroups[cell.columnGroup]) {
-                        val x = (fx * image.width).roundToInt()
-                        val y = (fy * image.height).roundToInt()
-                        val score = image.readScore(x, y)
-                        val far = image.ringIsFar(x, y)
-                        val counted = score <= spec.shadedMax
-                        val unsure = (score > spec.unsureLow && score < spec.unsureHigh) || far
+                        val far = image.findRing((fx * image.width).roundToInt(), (fy * image.height).roundToInt())
+                        val score = image.inkCover(blurred, ringX, ringY)
+                        val counted = score >= spec.countedMin
+                        val unsure = score > spec.unsureLow && score < spec.unsureHigh
                         if (far) farCount++
                         if (counted) count++
-                        val bubble = BubbleRead(fx = fx, fy = fy, score = score, counted = counted, unsure = unsure, far = far)
+                        val bubble =
+                            BubbleRead(
+                                fx = ringX.toDouble() / image.width,
+                                fy = ringY.toDouble() / image.height,
+                                score = score,
+                                counted = counted,
+                                unsure = unsure,
+                                far = far,
+                            )
                         cellToCheck = cellToCheck || bubble.toCheck
                         bubbles += bubble
                     }
@@ -107,26 +103,8 @@ internal class TallyBubbleReader(
         }
     }
 
-    /** Lowest median-ink-to-paper ratio of the centre and the four read-search spots; lower is darker. */
-    private fun GrayImage.readScore(
-        x: Int,
-        y: Int,
-    ): Double {
-        var best = Double.POSITIVE_INFINITY
-        for (i in readSearchDx.indices) {
-            val cx = x + readSearchDx[i]
-            val cy = y + readSearchDy[i]
-            val paperLevel = percentile(sample(cx, cy, paper, paperBuffer), PAPER_PERCENTILE)
-            if (paperLevel <= 0.0) continue
-            val ink = sample(cx, cy, inner, innerBuffer)
-            ink.sort()
-            best = minOf(best, ink[ink.size / 2] / paperLevel)
-        }
-        return best
-    }
-
-    /** Whether the printed ring is strongest at the edge of the ring search, rather than near the layout position. */
-    private fun GrayImage.ringIsFar(
+    /** Finds the ring centre near ([x], [y]) into [ringX], [ringY]; true when it is at the edge of the search. */
+    private fun GrayImage.findRing(
         x: Int,
         y: Int,
     ): Boolean {
@@ -135,11 +113,7 @@ internal class TallyBubbleReader(
         var bestDy = 0
         for (dy in -spec.ringReach..spec.ringReach) {
             for (dx in -spec.ringReach..spec.ringReach) {
-                val cx = x + dx
-                val cy = y + dy
-                val paperLevel = percentile(sample(cx, cy, paper, paperBuffer), PAPER_PERCENTILE)
-                if (paperLevel <= 0.0) continue
-                val ringStrength = (mean(cx, cy, outside) - mean(cx, cy, ring)) / paperLevel
+                val ringStrength = mean(x + dx, y + dy, outside) - mean(x + dx, y + dy, ring)
                 if (ringStrength > best) {
                     best = ringStrength
                     bestDx = dx
@@ -147,7 +121,48 @@ internal class TallyBubbleReader(
                 }
             }
         }
+        ringX = x + bestDx
+        ringY = y + bestDy
         return max(abs(bestDx), abs(bestDy)) == spec.ringReach
+    }
+
+    /** Share of the inside of the bubble at ([x], [y]) that is ink in [blurred]: darker than the cut below the paper around it. */
+    private fun GrayImage.inkCover(
+        blurred: FloatArray,
+        x: Int,
+        y: Int,
+    ): Double {
+        val paperLevel = percentile(sample(x, y, paper, paperBuffer), PAPER_MEDIAN)
+        val cut = spec.inkCut * paperLevel
+        var ink = 0
+        for (i in 0 until inside.size) {
+            val px = (x + inside.dx[i]).coerceIn(0, width - 1)
+            val py = (y + inside.dy[i]).coerceIn(0, height - 1)
+            if (blurred[py * width + px] < cut) ink++
+        }
+        return ink.toDouble() / inside.size
+    }
+
+    /** The image after a Gaussian blur with [blurKernel], rows then columns, edges repeated. */
+    private fun GrayImage.blurred(): FloatArray {
+        val radius = blurKernel.size / 2
+        val rows = FloatArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                var sum = 0.0
+                for (k in blurKernel.indices) sum += blurKernel[k] * at(x + k - radius, y)
+                rows[y * width + x] = sum.toFloat()
+            }
+        }
+        val out = FloatArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                var sum = 0.0
+                for (k in blurKernel.indices) sum += blurKernel[k] * rows[(y + k - radius).coerceIn(0, height - 1) * width + x]
+                out[y * width + x] = sum.toFloat()
+            }
+        }
+        return out
     }
 
     private fun GrayImage.sample(
@@ -207,12 +222,22 @@ internal class TallyBubbleReader(
     }
 
     companion object {
-        // Properties of the corner-marker crop and the printed title, the same for every form.
         private const val ASPECT_TOLERANCE = 0.06
         private const val ORIENTATION_MARGIN = 0.03
         private const val TITLE_DARK = 0.5
         private const val PAPER_PERCENTILE = 90.0
+        private const val PAPER_MEDIAN = 50.0
+        private const val KERNEL_SIGMAS = 4.0
         private const val GRAY_LEVELS = 256
+
+        /** Normalised Gaussian weights for [sigma], reaching [KERNEL_SIGMAS] sigmas each way; no blur for 0. */
+        internal fun gaussianKernel(sigma: Double): DoubleArray {
+            if (sigma <= 0.0) return doubleArrayOf(1.0)
+            val radius = ceil(KERNEL_SIGMAS * sigma).toInt()
+            val weights = DoubleArray(2 * radius + 1) { i -> exp(-(i - radius).toDouble().pow(2) / (2 * sigma * sigma)) }
+            val total = weights.sum()
+            return DoubleArray(weights.size) { weights[it] / total }
+        }
 
         /** NumPy-style linear percentile. Sorts [values] in place. */
         internal fun percentile(
