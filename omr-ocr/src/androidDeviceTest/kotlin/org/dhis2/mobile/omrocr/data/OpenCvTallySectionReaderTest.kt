@@ -17,10 +17,7 @@ import org.junit.runner.RunWith
 import org.opencv.core.Core
 import org.opencv.core.CvType
 import org.opencv.core.Mat
-import org.opencv.core.Point
 import org.opencv.core.Scalar
-import org.opencv.imgproc.Imgproc
-import kotlin.math.roundToInt
 
 @RunWith(AndroidJUnit4::class)
 class OpenCvTallySectionReaderTest {
@@ -107,47 +104,10 @@ class OpenCvTallySectionReaderTest {
         }
     }
 
-    /** A clean printed section at [CROP_SCALE] times its work size, with the first bubbles of some cells shaded. */
     private fun drawCrop(
         section: PaperSection,
         shaded: Map<Int, Int> = emptyMap(),
-    ): Mat {
-        val width = section.workWidth * CROP_SCALE
-        val height = section.workHeight * CROP_SCALE
-        val crop = Mat(height, width, CvType.CV_8UC1, Scalar(PAPER)).also { mats += it }
-        with(section.titleBox) {
-            Imgproc.rectangle(
-                crop,
-                Point(left * width, top * height),
-                Point(right * width, bottom * height),
-                Scalar(INK),
-                -1,
-            )
-        }
-        section.cells.forEachIndexed { index, cell ->
-            val centres =
-                cell.rowsY.flatMap { fy ->
-                    section.columnGroups[cell.columnGroup].map { fx ->
-                        Point((fx * width).roundToInt().toDouble(), (fy * height).roundToInt().toDouble())
-                    }
-                }
-            centres.forEach { Imgproc.circle(crop, it, RING_RADIUS * CROP_SCALE, Scalar(INK), RING_WIDTH * CROP_SCALE) }
-            centres.take(shaded[index] ?: 0).forEach {
-                Imgproc.circle(crop, it, FILL_RADIUS * CROP_SCALE, Scalar(SHADE), -1)
-            }
-        }
-        return crop
-    }
+    ): Mat = SyntheticCrop.draw(section, shaded).also { mats += it }
 
     private fun Mat.bytes(): ByteArray = ByteArray(cols() * rows()).also { get(0, 0, it) }
-
-    private companion object {
-        const val CROP_SCALE = 2
-        const val RING_RADIUS = 11
-        const val RING_WIDTH = 2
-        const val FILL_RADIUS = 9
-        const val PAPER = 255.0
-        const val INK = 0.0
-        const val SHADE = 60.0
-    }
 }

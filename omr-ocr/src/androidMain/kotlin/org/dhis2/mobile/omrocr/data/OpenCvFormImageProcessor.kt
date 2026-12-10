@@ -5,13 +5,16 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.dhis2.mobile.omrocr.domain.FormImageProcessor
 import org.dhis2.mobile.omrocr.model.FormScanResult
-import org.dhis2.mobile.omrocr.model.OmrField
 import org.dhis2.mobile.omrocr.model.OmrFormConfig
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.model.PaperSection
+import org.dhis2.mobile.omrocr.omr.reader.SectionRead
 import org.opencv.android.Utils
+import org.opencv.core.Core
 import org.opencv.core.Mat
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
@@ -19,7 +22,13 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 private const val PREVIEW_MAX_SIDE_PX = 1280
+private const val FLIP_BOTH_AXES = -1
 
+/**
+ * Reads the values of one photographed section. [process] receives the section crop; when its
+ * config has a paper section, every printed cell is read, zeros included, and the preview shows a
+ * ring on each counted or doubtful bubble. Without one, only the preview is made.
+ */
 class OpenCvFormImageProcessor : FormImageProcessor {
     override suspend fun process(
         image: ImageBitmap,
@@ -34,21 +43,22 @@ class OpenCvFormImageProcessor : FormImageProcessor {
             try {
                 Utils.bitmapToMat(image.asAndroidBitmap(), source)
                 Imgproc.cvtColor(source, gray, Imgproc.COLOR_RGBA2GRAY)
+                source.release()
 
-                val values =
-                    config.fields.mapNotNull { field ->
-                        readField(gray, field)?.let { value ->
-                            ScannedDataValue(
-                                dataElementUid = field.dataElementUid,
-                                categoryOptionComboUid = field.categoryOptionComboUid,
-                                value = value,
-                            )
-                        }
-                    }
+                val section = config.paperSection
+                if (section == null) {
+                    gray.scaledForPreview(preview)
+                    return@withContext FormScanResult(previewImage = preview.toImageBitmap(), values = emptyList())
+                }
 
+                val read = OpenCvTallySectionReader.read(gray, section)
+                ensureActive()
+                if (read.upsideDown) Core.flip(gray, gray, FLIP_BOTH_AXES)
+                gray.scaledForPreview(preview)
                 FormScanResult(
-                    previewImage = gray.toPreviewImage(preview),
-                    values = values,
+                    previewImage = preview.withReview(read, section),
+                    values = read.toValues(config),
+                    uncertainMarkCount = read.uncertainMarkCount,
                 )
             } finally {
                 source.release()
@@ -57,19 +67,34 @@ class OpenCvFormImageProcessor : FormImageProcessor {
             }
         }
 
-    /**
-     * PLACEHOLDER: count the shaded circles of [field] here once the configuration is shared, and
-     * return the value they stand for, or null when nothing is filled in. [page] is already cut
-     * along the outer edges of the corner squares and upright, so circle positions can be given
-     * relative to its width and height.
-     */
-    @Suppress("UNUSED_PARAMETER")
-    private fun readField(
-        page: Mat,
-        field: OmrField,
-    ): String? = null
+    private fun SectionRead.toValues(config: OmrFormConfig): List<ScannedDataValue> {
+        val fields = config.fields.associateBy { it.cellKey }
+        return cells.map { cellRead ->
+            val field = checkNotNull(fields[cellRead.cell.key]) { "No DHIS2 ids for printed cell '${cellRead.cell.key}'" }
+            ScannedDataValue(
+                dataElementUid = field.dataElementUid,
+                categoryOptionComboUid = field.categoryOptionComboUid,
+                value = cellRead.count.toString(),
+                cellKey = field.cellKey,
+            )
+        }
+    }
 
-    private fun Mat.toPreviewImage(preview: Mat): ImageBitmap {
+    private fun Mat.withReview(
+        read: SectionRead,
+        section: PaperSection,
+    ): ImageBitmap {
+        val rgba = Mat()
+        try {
+            Imgproc.cvtColor(this, rgba, Imgproc.COLOR_GRAY2RGBA)
+            ReviewOverlay.draw(rgba, read, section)
+            return rgba.toImageBitmap()
+        } finally {
+            rgba.release()
+        }
+    }
+
+    private fun Mat.scaledForPreview(preview: Mat) {
         val longestSide = max(cols(), rows())
         if (longestSide > PREVIEW_MAX_SIDE_PX) {
             val scale = PREVIEW_MAX_SIDE_PX.toDouble() / longestSide
@@ -84,8 +109,11 @@ class OpenCvFormImageProcessor : FormImageProcessor {
         } else {
             copyTo(preview)
         }
-        val bitmap = createBitmap(preview.cols(), preview.rows())
-        Utils.matToBitmap(preview, bitmap)
+    }
+
+    private fun Mat.toImageBitmap(): ImageBitmap {
+        val bitmap = createBitmap(cols(), rows())
+        Utils.matToBitmap(this, bitmap)
         return bitmap.asImageBitmap()
     }
 }
