@@ -1,1 +1,3 @@
 /build
+# Python scripts are not kept in this module.
+*.py

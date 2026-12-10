@@ -19,11 +19,28 @@ import org.opencv.imgproc.Imgproc
 
 /**
  * Reads real section crops of a form with the app's processor and compares them with what is known
- * about each one: the values on the paper, and the decision the measurement tool's reader
- * (farid-cv-form reader.py) took for every bubble of the same crop.
+ * about each one: the values written on the paper, and the decision recorded for every bubble of the
+ * same crop when the golden data was made.
  *
- * [folder] is a test resource folder with the crops and a `cases.json`, as written by
- * `omr-ocr/tools/make_ri_golden_crops.py`.
+ * [folder] is a test resource folder with gray PNG crops (cut along the outer edges of the corner
+ * markers, as the app's cropper does) and a `cases.json`:
+ *
+ * ```
+ * { "cases": [ {
+ *     "file": "sample-01-B.png",            // crop in [folder]
+ *     "section": "B",                       // PaperSection id
+ *     "values": { "<cell key>": "3", ... }, // what is written on the paper, for every cell
+ *     "reference": {
+ *       "status": "ok",
+ *       "upsideDown": false,
+ *       "orange": 0,                        // counted bubbles to check (orange rings)
+ *       "bubbles": "GGG...",                // one decision per bubble, in the reader's order
+ *       "matchesGroundTruth": true
+ *     } } ] }
+ * ```
+ *
+ * Bubble decisions: "." not counted, "G" counted, "O" counted but not sure (orange ring), "o" not
+ * counted and not sure (no ring).
  */
 internal class GoldenCrops(
     private val form: OmrForm,
@@ -100,7 +117,8 @@ internal class GoldenCrops(
                         }
                     if (mismatches > 0) {
                         bubbleMismatches += mismatches
-                        problems += "$file: $mismatches bubbles differ from reader.py\n  app: $decisions\n  ref: $referenceDecisions"
+                        problems +=
+                            "$file: $mismatches bubbles differ from the recorded decisions\n  app: $decisions\n  ref: $referenceDecisions"
                     }
                 } finally {
                     bitmap.recycle()
