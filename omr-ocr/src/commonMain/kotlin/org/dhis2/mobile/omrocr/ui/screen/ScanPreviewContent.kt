@@ -15,10 +15,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import org.dhis2.mobile.omrocr.resources.Res
 import org.dhis2.mobile.omrocr.resources.form_scan_processed_image
 import org.dhis2.mobile.omrocr.resources.form_scan_retake_photo
+import org.dhis2.mobile.omrocr.resources.form_scan_uncertain_marks
 import org.dhis2.mobile.omrocr.resources.form_scan_values_read
 import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.dhis2.mobile.omrocr.ui.state.SectionScan
@@ -27,7 +29,10 @@ import org.hisp.dhis.mobile.ui.designsystem.component.ButtonStyle
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.hisp.dhis.mobile.ui.designsystem.theme.TextColor
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+const val UNCERTAIN_MARKS_TAG = "UNCERTAIN_MARKS"
 
 @Composable
 fun ScanPreviewContent(
@@ -53,10 +58,18 @@ fun ScanPreviewContent(
             modifier = Modifier.weight(1f).fillMaxWidth(),
         )
         Text(
-            text = stringResource(Res.string.form_scan_values_read, scan.values.size),
+            text = stringResource(Res.string.form_scan_values_read, scan.readValueCount),
             style = MaterialTheme.typography.bodyMedium,
             color = TextColor.OnSurface,
         )
+        if (scan.uncertainMarkCount > 0) {
+            Text(
+                modifier = Modifier.testTag(UNCERTAIN_MARKS_TAG),
+                text = pluralStringResource(Res.plurals.form_scan_uncertain_marks, scan.uncertainMarkCount, scan.uncertainMarkCount),
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextColor.OnWarningContainer,
+            )
+        }
         if (isSingleScan) {
             SaveValuesButton(
                 enabled = canSave,
@@ -97,7 +110,7 @@ private fun SectionScanPreviewContentPreview() {
     DHIS2Theme {
         ScanPreviewContent(
             sectionUid = "section",
-            scan = SectionScan(previewImage = ImageBitmap(300, 400), values = emptyList()),
+            scan = SectionScan(previewImage = ImageBitmap(300, 400), values = emptyList(), uncertainMarkCount = 3),
             canSave = true,
             isSaving = false,
             saveError = null,

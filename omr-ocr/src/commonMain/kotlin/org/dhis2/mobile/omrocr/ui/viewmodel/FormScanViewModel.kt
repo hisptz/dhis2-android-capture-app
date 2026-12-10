@@ -19,6 +19,7 @@ import org.dhis2.mobile.omrocr.domain.ScanSetupException
 import org.dhis2.mobile.omrocr.model.DataSetNotEditableException
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.dhis2.mobile.omrocr.ui.state.FormScanUiState
 import org.dhis2.mobile.omrocr.ui.state.SaveError
@@ -86,7 +87,12 @@ class FormScanViewModel(
                 ),
             ).fold(
                 onSuccess = { result ->
-                    val scan = SectionScan(previewImage = result.previewImage, values = result.values)
+                    val scan =
+                        SectionScan(
+                            previewImage = result.previewImage,
+                            values = result.values,
+                            uncertainMarkCount = result.uncertainMarkCount,
+                        )
                     _uiState.update { state ->
                         if (sectionUid == null) {
                             state.copy(
@@ -108,8 +114,9 @@ class FormScanViewModel(
                         }
                     }
                 },
-                onFailure = {
-                    _uiState.update { it.copy(step = FormScanStep.ScanFailed(sectionUid)) }
+                onFailure = { error ->
+                    val reason = (error as? SectionNotReadableException)?.reason
+                    _uiState.update { it.copy(step = FormScanStep.ScanFailed(sectionUid, reason)) }
                 },
             )
         }

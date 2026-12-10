@@ -19,6 +19,14 @@
     <string name="form_scan_photographing_section">%1$s section: %2$s</string>
     <string name="form_scan_no_photo">No photo yet</string>
     <string name="form_scan_section_values">Values: %1$d</string>
+    <string name="form_scan_section_values_to_check">Values: %1$d · %2$d to check</string>
+    <plurals name="form_scan_uncertain_marks">
+        <item quantity="one">%1$d mark is not certain (orange). Retake the photo if a count looks wrong.</item>
+        <item quantity="other">%1$d marks are not certain (orange). Retake the photo if a count looks wrong.</item>
+    </plurals>
+    <string name="form_scan_failed_wrong_shape">This photo does not match the section on the tile. Photograph the section printed on the tile you tapped, with its four corner squares in view.</string>
+    <string name="form_scan_failed_orientation">The photo is upside down or unclear. Retake it with the section title at the top.</string>
+    <string name="form_scan_failed_not_aligned">The bubbles could not be lined up with the form. Hold the phone flat above the section and retake the photo.</string>
     <string name="form_scan_view_photo">View photo</string>
     <string name="form_scan_section_photo">Photo of %1$s</string>
     <string name="form_scan_align_section">Fit the corner squares inside the frame</string>

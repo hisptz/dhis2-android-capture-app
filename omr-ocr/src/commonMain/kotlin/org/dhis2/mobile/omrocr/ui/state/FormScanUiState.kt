@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import org.dhis2.mobile.omrocr.model.FormSection
 import org.dhis2.mobile.omrocr.model.NotEditableReason
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.reader.RefusalReason
 
 data class FormScanUiState(
     val dataSetName: String = "",
@@ -31,7 +32,11 @@ data class SectionScanUiModel(
 data class SectionScan(
     val previewImage: ImageBitmap,
     val values: List<ScannedDataValue>,
-)
+    val uncertainMarkCount: Int = 0,
+) {
+    /** Values read from the photo, not counting empty cells. */
+    val readValueCount: Int get() = values.count { (it.value.toDoubleOrNull() ?: 0.0) > 0.0 }
+}
 
 sealed interface SaveError {
     data object Failed : SaveError
@@ -70,6 +75,7 @@ sealed interface FormScanStep {
 
     data class ScanFailed(
         val sectionUid: String?,
+        val reason: RefusalReason? = null,
     ) : FormScanStep
 
     data class CameraPermissionDenied(

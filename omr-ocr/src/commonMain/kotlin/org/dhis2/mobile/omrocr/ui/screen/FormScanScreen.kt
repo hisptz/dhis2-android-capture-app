@@ -30,9 +30,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.model.FormSection
+import org.dhis2.mobile.omrocr.omr.reader.RefusalReason
 import org.dhis2.mobile.omrocr.resources.Res
 import org.dhis2.mobile.omrocr.resources.form_scan_back
 import org.dhis2.mobile.omrocr.resources.form_scan_failed
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_not_aligned
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_orientation
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_wrong_shape
 import org.dhis2.mobile.omrocr.resources.form_scan_loading
 import org.dhis2.mobile.omrocr.resources.form_scan_permission_denied
 import org.dhis2.mobile.omrocr.resources.form_scan_photographing_section
@@ -204,7 +208,7 @@ fun FormScanContent(
                     }
                 is FormScanStep.ScanFailed ->
                     ErrorContent(
-                        message = Res.string.form_scan_failed,
+                        message = step.reason.message(),
                         onTryAgainClick = onTryAgainClick,
                     )
                 is FormScanStep.CameraPermissionDenied ->
@@ -231,6 +235,14 @@ fun FormScanContent(
         )
     }
 }
+
+private fun RefusalReason?.message(): StringResource =
+    when (this) {
+        RefusalReason.WRONG_SHAPE -> Res.string.form_scan_failed_wrong_shape
+        RefusalReason.ORIENTATION_UNCLEAR -> Res.string.form_scan_failed_orientation
+        RefusalReason.NOT_ALIGNED -> Res.string.form_scan_failed_not_aligned
+        null -> Res.string.form_scan_failed
+    }
 
 private fun FormScanUiState.sectionName(sectionUid: String?): String? =
     sectionUid?.let { uid -> sections.firstOrNull { it.section.uid == uid }?.section?.displayName }

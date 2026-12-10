@@ -25,6 +25,8 @@ import org.dhis2.mobile.omrocr.model.NotEditableReason
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
 import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 import org.dhis2.mobile.omrocr.omr.model.Dhis2Target
+import org.dhis2.mobile.omrocr.omr.reader.RefusalReason
+import org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.mockito.kotlin.mock
@@ -256,6 +258,40 @@ class FormScanViewModelTest {
             advanceUntilIdle()
 
             assertEquals(FormScanStep.ScanFailed(sectionB.uid), viewModel.uiState.value.step)
+        }
+
+    @Test
+    fun `a section scan keeps the bubbles to check and counts only values above zero`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            val scanResult = result(value("de1", "3"), value("de2", "0"), value("de3", "12")).copy(uncertainMarkCount = 4)
+
+            scanSection(viewModel, sectionA.uid, scanResult)
+
+            val scan =
+                assertNotNull(
+                    viewModel.uiState.value.sections
+                        .first { it.section.uid == sectionA.uid }
+                        .scan,
+                )
+            assertEquals(4, scan.uncertainMarkCount)
+            assertEquals(2, scan.readValueCount)
+            assertEquals(3, scan.values.size)
+        }
+
+    @Test
+    fun `a refused photo says why and try again reopens the camera for that section`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            processor.failure = SectionNotReadableException(RefusalReason.ORIENTATION_UNCLEAR)
+
+            viewModel.onCaptureSectionClick(sectionB.uid)
+            viewModel.onImageCaptured(mock())
+            advanceUntilIdle()
+
+            assertEquals(FormScanStep.ScanFailed(sectionB.uid, RefusalReason.ORIENTATION_UNCLEAR), viewModel.uiState.value.step)
+            viewModel.onTryAgainClick()
+            assertEquals(FormScanStep.Camera(sectionB.uid), viewModel.uiState.value.step)
         }
 
     @Test
