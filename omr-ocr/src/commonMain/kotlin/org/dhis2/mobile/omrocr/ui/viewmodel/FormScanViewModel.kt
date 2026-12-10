@@ -91,7 +91,6 @@ class FormScanViewModel(
                         SectionScan(
                             previewImage = result.previewImage,
                             values = result.values,
-                            uncertainMarkCount = result.uncertainMarkCount,
                         )
                     _uiState.update { state ->
                         if (sectionUid == null) {

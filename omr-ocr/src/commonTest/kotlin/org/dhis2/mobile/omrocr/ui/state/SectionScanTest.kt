@@ -24,7 +24,6 @@ class SectionScanTest {
             ),
             scan.cellCounts,
         )
-        assertEquals(listOf(false, true, false), scan.cellCounts.map { it.isEmpty })
     }
 
     @Test

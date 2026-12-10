@@ -21,9 +21,9 @@
     <string name="form_scan_no_photo">No photo yet</string>
     <string name="form_scan_section_values">Values: %1$d</string>
     <string name="form_scan_section_values_to_check">Values: %1$d · %2$d to check</string>
-    <plurals name="form_scan_uncertain_marks">
-        <item quantity="one">%1$d mark is not certain (orange). Retake the photo if a count looks wrong.</item>
-        <item quantity="other">%1$d marks are not certain (orange). Retake the photo if a count looks wrong.</item>
+    <plurals name="form_scan_values_to_check">
+        <item quantity="one">%1$d value to check (in orange). Retake the photo if it looks wrong.</item>
+        <item quantity="other">%1$d values to check (in orange). Retake the photo if any look wrong.</item>
     </plurals>
     <string name="form_scan_failed_wrong_shape">This photo does not match the section on the tile. Photograph the section printed on the tile you tapped, with its four corner squares in view.</string>
     <string name="form_scan_failed_orientation">The photo is upside down or unclear. Retake it with the section title at the top.</string>

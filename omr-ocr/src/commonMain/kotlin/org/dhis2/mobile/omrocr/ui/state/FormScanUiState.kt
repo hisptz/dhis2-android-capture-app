@@ -32,10 +32,12 @@ data class SectionScanUiModel(
 data class SectionScan(
     val previewImage: ImageBitmap,
     val values: List<ScannedDataValue>,
-    val uncertainMarkCount: Int = 0,
 ) {
-    /** Values read from the photo, not counting empty cells. */
-    val readValueCount: Int get() = values.count { (it.value.toDoubleOrNull() ?: 0.0) > 0.0 }
+    /** Values read from the photo: one per printed cell, empty cells included, as listed under the photo. */
+    val valueCount: Int get() = values.size
+
+    /** Values with a bubble the reader was not sure of: shown in orange under the photo. */
+    val valuesToCheckCount: Int get() = values.count { it.toCheck }
 
     /** One line per printed cell, in the order of the paper, for the user to compare with the photo. */
     val cellCounts: List<CellCount>
@@ -52,9 +54,7 @@ data class CellCount(
     val label: String,
     val count: String,
     val toCheck: Boolean,
-) {
-    val isEmpty: Boolean get() = (count.toDoubleOrNull() ?: 0.0) == 0.0
-}
+)
 
 private const val CELL_KEY_SEPARATOR = " | "
 private const val CELL_LABEL_SEPARATOR = " · "

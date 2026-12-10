@@ -261,10 +261,10 @@ class FormScanViewModelTest {
         }
 
     @Test
-    fun `a section scan keeps the bubbles to check and counts only values above zero`() =
+    fun `a section scan counts every value read and the values to check`() =
         runTest(testDispatcher) {
             val viewModel = sectionViewModel()
-            val scanResult = result(value("de1", "3"), value("de2", "0"), value("de3", "12")).copy(uncertainMarkCount = 4)
+            val scanResult = result(value("de1", "3"), value("de2", "0"), value("de3", "12").copy(toCheck = true))
 
             scanSection(viewModel, sectionA.uid, scanResult)
 
@@ -274,9 +274,8 @@ class FormScanViewModelTest {
                         .first { it.section.uid == sectionA.uid }
                         .scan,
                 )
-            assertEquals(4, scan.uncertainMarkCount)
-            assertEquals(2, scan.readValueCount)
-            assertEquals(3, scan.values.size)
+            assertEquals(3, scan.valueCount)
+            assertEquals(1, scan.valuesToCheckCount)
         }
 
     @Test

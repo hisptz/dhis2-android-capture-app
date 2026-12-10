@@ -66,13 +66,13 @@ fun SectionScanTile(
                         text =
                             when {
                                 scan == null -> stringResource(Res.string.form_scan_no_photo)
-                                scan.uncertainMarkCount > 0 ->
+                                scan.valuesToCheckCount > 0 ->
                                     stringResource(
                                         Res.string.form_scan_section_values_to_check,
-                                        scan.readValueCount,
-                                        scan.uncertainMarkCount,
+                                        scan.valueCount,
+                                        scan.valuesToCheckCount,
                                     )
-                                else -> stringResource(Res.string.form_scan_section_values, scan.readValueCount)
+                                else -> stringResource(Res.string.form_scan_section_values, scan.valueCount)
                             },
                         color = TextColor.OnSurfaceLight,
                     ),
