@@ -1,10 +1,6 @@
 package org.dhis2.mobile.omrocr.domain
 
-/**
- * What saving a scanned value does to the stored one. A scan makes the stored values match the
- * paper: a count is written, and an empty cell clears the stored value unless zero is significant
- * for its data element (DHIS2 doesn't store zeros that aren't).
- */
+/** What a scan does to a stored value: write the count, or clear it for an empty cell unless zero is significant. */
 sealed interface ScannedValueWrite {
     data class Set(
         val value: String,

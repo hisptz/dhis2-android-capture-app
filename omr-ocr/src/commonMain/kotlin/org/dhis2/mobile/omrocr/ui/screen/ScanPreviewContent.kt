@@ -56,7 +56,7 @@ import org.jetbrains.compose.resources.stringResource
 const val VALUES_TO_CHECK_TAG = "VALUES_TO_CHECK"
 const val CELL_COUNT_TAG = "CELL_COUNT"
 
-// The photo takes at most 60% of the space above the buttons; the list of counts starts right below it.
+// The photo takes at most 60% of the height above the buttons.
 private const val PHOTO_MAX_SHARE = 0.6f
 
 @Composable

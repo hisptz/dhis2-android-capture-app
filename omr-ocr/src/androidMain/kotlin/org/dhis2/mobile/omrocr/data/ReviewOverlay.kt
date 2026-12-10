@@ -9,11 +9,7 @@ import org.opencv.imgproc.Imgproc
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/**
- * Rings drawn on the processed photo so the user can see what was read. Every ringed bubble is
- * counted: green when the reader is sure, orange when the user should check it. A bubble without a
- * ring is not counted.
- */
+/** Rings each counted bubble: green when sure, orange when the user should check it. */
 internal object ReviewOverlay {
     // The preview is RGBA, so colours are (red, green, blue, alpha).
     private val GREEN = Scalar(0.0, 170.0, 0.0, 255.0)

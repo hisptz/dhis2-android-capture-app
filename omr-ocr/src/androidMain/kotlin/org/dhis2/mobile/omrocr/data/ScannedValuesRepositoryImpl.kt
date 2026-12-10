@@ -16,11 +16,7 @@ import timber.log.Timber
 
 private const val OMR_COMMENT_PREFIX = "OMR: "
 
-/**
- * Saves scanned values straight into the device's DHIS2 database. Values are written one by one,
- * without a transaction: a value that fails is logged and counted, and saving again is safe because
- * every write is idempotent.
- */
+/** Saves scanned values one by one; a failed value is logged and counted, and saving again is safe. */
 internal class ScannedValuesRepositoryImpl(
     private val store: DataValueStore,
     private val domainErrorMapper: DomainErrorMapper,

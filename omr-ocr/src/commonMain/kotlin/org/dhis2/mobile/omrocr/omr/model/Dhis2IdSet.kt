@@ -5,11 +5,7 @@ data class Dhis2Target(
     val categoryOptionComboUid: String,
 )
 
-/**
- * Where the counts of one printed form are saved, for one DHIS2 data set.
- *
- * [targets] maps each cell key of the form's layout to its DHIS2 ids. [name] is only used in logs.
- */
+/** Where a form's counts are saved for one data set: each cell key's DHIS2 ids. */
 data class Dhis2IdSet(
     val name: String,
     val dataSetUid: String,

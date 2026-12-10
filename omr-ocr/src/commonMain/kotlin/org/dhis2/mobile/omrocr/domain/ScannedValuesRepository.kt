@@ -15,10 +15,7 @@ interface ScannedValuesRepository {
         values: List<ScannedDataValue>,
     ): Result<Int>
 
-    /**
-     * Makes the stored values match [values]. Fails with
-     * [org.dhis2.mobile.omrocr.model.DataSetNotEditableException] when nothing may be saved.
-     */
+    /** Makes the stored values match [values]; fails with DataSetNotEditableException when nothing may be saved. */
     suspend fun saveValues(
         parameters: FormScanParameters,
         values: List<ScannedDataValue>,

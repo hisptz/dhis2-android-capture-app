@@ -1,9 +1,6 @@
 package org.dhis2.mobile.omrocr.model
 
-/**
- * A value read from paper. [cellKey] names the printed cell it was read from. [toCheck] is true
- * when one of the cell's bubbles was not read with certainty (orange ring on the preview).
- */
+/** A value read from paper; [toCheck] when one of its counted bubbles was uncertain. */
 data class ScannedDataValue(
     val dataElementUid: String,
     val categoryOptionComboUid: String,

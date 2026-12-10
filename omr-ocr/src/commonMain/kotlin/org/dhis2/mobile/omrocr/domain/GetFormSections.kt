@@ -4,11 +4,7 @@ import kotlinx.coroutines.CancellationException
 import org.dhis2.mobile.commons.domain.UseCase
 import org.dhis2.mobile.omrocr.model.FormSection
 
-/**
- * The tiles of the scan screen: the printed sections of a data set read from paper, once its ids
- * have been checked against this device's metadata, or else the data set's DHIS2 sections.
- * Fails with [ScanSetupException] when the ids don't fit.
- */
+/** The scan tiles: the form's printed sections once its ids are checked, else the data set's sections. */
 class GetFormSections(
     private val repository: FormSectionsRepository,
     private val configRepository: OmrFormConfigRepository,

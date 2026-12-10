@@ -4,20 +4,8 @@ import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 import org.dhis2.mobile.omrocr.omr.model.Dhis2Target
 
 /**
- * The DHIS2 ids every count of the RI v2.1 sheet is saved to. This is the only file in the app that
- * holds RI DHIS2 ids.
- *
- * How to change them:
- * - A count must go to another data element or category option combo: change that one line.
- * - The data set uid changed (for example the data set was re-imported): change `dataSetUid`.
- * - Another server with other ids (training, test): copy [RI_V2] to a new `val` in this file, give it
- *   that server's ids and add it to [ALL]. The app uses the id set whose `dataSetUid` matches the data
- *   set the user opened. Two id sets with the same `dataSetUid` fail the build (OmrFormsTest).
- * - A new printed section: add its cells to [RiV21Layout] and one line per cell key here.
- * - Never rename a key to move a value: keys name what is printed on paper.
- *
- * Every id set must have exactly one target per cell key of [RiV21Layout]; OmrFormsTest checks it,
- * and the phone checks the ids against the data set's metadata before showing the scan tiles.
+ * The only place for RI DHIS2 ids: one line per cell key; another server gets its own id set in [ALL].
+ * OmrFormsTest checks every key has exactly one target.
  */
 internal object RiV21Dhis2Ids {
     /** RI v2 (data set D8b6NdpAPFv). */

@@ -24,11 +24,7 @@ import kotlin.math.roundToInt
 private const val PREVIEW_MAX_SIDE_PX = 1280
 private const val FLIP_BOTH_AXES = -1
 
-/**
- * Reads the values of one photographed section. [process] receives the section crop; when its
- * config has a paper section, every printed cell is read, zeros included, and the preview shows a
- * ring on each counted or doubtful bubble. Without one, only the preview is made.
- */
+/** Reads every cell of a section crop and rings the counted bubbles on its preview. */
 class OpenCvFormImageProcessor : FormImageProcessor {
     override suspend fun process(
         image: ImageBitmap,

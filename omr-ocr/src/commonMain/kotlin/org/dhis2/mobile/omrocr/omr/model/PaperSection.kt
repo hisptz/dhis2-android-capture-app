@@ -7,24 +7,14 @@ data class FractionBox(
     val bottom: Double,
 )
 
-/**
- * One printed value of a section: the bubbles on [rowsY] in the column group [columnGroup].
- *
- * [key] is `"<section id> | <printed row> | <printed column>"`, in the words printed on paper. It
- * is unique in its form and is what the form's id file maps to DHIS2 ids.
- */
+/** One printed value: the bubbles on [rowsY] in [columnGroup]; [key] is "<section> | <row> | <column>". */
 data class Cell(
     val key: String,
     val rowsY: List<Double>,
     val columnGroup: Int,
 )
 
-/**
- * One printed tally section, framed by four corner markers.
- *
- * Every position is a fraction of the crop the camera produces (cut along the outer edges of the
- * marker rings): x of its width, y of its height.
- */
+/** One printed tally section; positions are fractions of the crop between its corner markers. */
 data class PaperSection(
     val id: String,
     val title: String,
