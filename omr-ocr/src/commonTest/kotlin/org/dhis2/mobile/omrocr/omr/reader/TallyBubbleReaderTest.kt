@@ -46,7 +46,7 @@ class TallyBubbleReaderTest {
             assertFalse(bubble.unsure)
             assertFalse(bubble.far)
         }
-        assertTrue(read.cells.all { it.count == 0 && !it.unsure })
+        assertTrue(read.cells.all { it.count == 0 && !it.toCheck })
         assertFalse(read.upsideDown)
     }
 
@@ -90,17 +90,21 @@ class TallyBubbleReaderTest {
         val bubble = read.bubbles.first()
         assertTrue(bubble.counted)
         assertTrue(bubble.unsure)
-        assertTrue(read.cells.first().unsure)
+        assertTrue(bubble.toCheck)
+        assertTrue(read.cells.first().toCheck)
         assertEquals(1, read.uncertainMarkCount)
     }
 
     @Test
-    fun `a fainter mark just above the threshold is not counted but marked unsure`() {
+    fun `a fainter mark just above the threshold is not counted and not shown to check`() {
         val read = reader.read(SyntheticSection(sectionB).shade(cellIndex = 0, count = 1, level = 195).image(), sectionB)
 
         val bubble = read.bubbles.first()
         assertFalse(bubble.counted)
         assertTrue(bubble.unsure)
+        assertFalse(bubble.toCheck)
+        assertFalse(read.cells.first().toCheck)
+        assertEquals(0, read.uncertainMarkCount)
     }
 
     @Test

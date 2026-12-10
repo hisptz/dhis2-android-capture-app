@@ -10,9 +10,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The 60 tally photos of the 10 RI sample sheets (farid-cv-form), cropped as the app does and shrunk
- * to 600 px wide. On the full-size crops the measurement found 48 orange rings in 12 photos; on these
- * smaller crops reader.py finds 41, and the app must find exactly the same bubbles.
+ * The 60 tally photos of the 10 RI sample sheets, cropped as the app does and shrunk to 600 px wide.
+ * The recorded decisions have 34 counted bubbles to check (orange rings) in 11 photos, and the app
+ * must take exactly the same decision for every bubble.
  */
 @RunWith(AndroidJUnit4::class)
 class RiV21GoldenTest {

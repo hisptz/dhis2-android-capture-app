@@ -72,7 +72,7 @@ internal class TallyBubbleReader(
         val cells =
             section.cells.map { cell ->
                 var count = 0
-                var cellUnsure = false
+                var cellToCheck = false
                 for (fy in cell.rowsY) {
                     for (fx in section.columnGroups[cell.columnGroup]) {
                         val x = (fx * image.width).roundToInt()
@@ -83,11 +83,12 @@ internal class TallyBubbleReader(
                         val unsure = (score > spec.unsureLow && score < spec.unsureHigh) || far
                         if (far) farCount++
                         if (counted) count++
-                        cellUnsure = cellUnsure || unsure
-                        bubbles += BubbleRead(fx = fx, fy = fy, score = score, counted = counted, unsure = unsure, far = far)
+                        val bubble = BubbleRead(fx = fx, fy = fy, score = score, counted = counted, unsure = unsure, far = far)
+                        cellToCheck = cellToCheck || bubble.toCheck
+                        bubbles += bubble
                     }
                 }
-                CellRead(cell = cell, count = count, unsure = cellUnsure)
+                CellRead(cell = cell, count = count, toCheck = cellToCheck)
             }
         if (farCount.toDouble() / bubbles.size > spec.farShareMax) throw SectionNotReadableException(RefusalReason.NOT_ALIGNED)
         return SectionRead(cells = cells, bubbles = bubbles, upsideDown = upsideDown)

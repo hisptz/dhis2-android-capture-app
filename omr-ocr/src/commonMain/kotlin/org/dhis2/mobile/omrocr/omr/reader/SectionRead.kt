@@ -13,7 +13,10 @@ class SectionNotReadableException(
     val reason: RefusalReason,
 ) : Exception("Section not readable: $reason")
 
-/** One bubble, at its layout position ([fx], [fy] as fractions of the upright crop). */
+/**
+ * One bubble, at its layout position ([fx], [fy] as fractions of the upright crop). [counted] and
+ * [unsure] are the reader's own decisions.
+ */
 data class BubbleRead(
     val fx: Double,
     val fy: Double,
@@ -21,12 +24,19 @@ data class BubbleRead(
     val counted: Boolean,
     val unsure: Boolean,
     val far: Boolean,
-)
+) {
+    /**
+     * A counted bubble the reader was not sure of: the user should check it (orange ring). A bubble
+     * that is not counted is never shown to check, even when its score was close to the threshold.
+     */
+    val toCheck: Boolean get() = counted && unsure
+}
 
+/** [toCheck] is true when one of the cell's counted bubbles is to check. */
 data class CellRead(
     val cell: Cell,
     val count: Int,
-    val unsure: Boolean,
+    val toCheck: Boolean,
 )
 
 data class SectionRead(
@@ -35,7 +45,7 @@ data class SectionRead(
     val upsideDown: Boolean,
 ) {
     /** Bubbles the user should check: each is shown with an orange ring. */
-    val uncertainMarkCount: Int get() = bubbles.count { it.unsure }
+    val uncertainMarkCount: Int get() = bubbles.count { it.toCheck }
 }
 
 /** An 8-bit gray image, one value (0 to 255) per pixel, row by row. */

@@ -1141,7 +1141,7 @@
    "reference": {
     "status": "ok",
     "upsideDown": false,
-    "orange": 1,
+    "orange": 0,
     "bubbles": "GGGGG.....GGGGGGG...GGGGGGG...GG........GG........GG........GGGGG.....GG........G.........GGGG......GGo.......GGGGG.....GG........GGGGGGG...GGGGGG....GGGGGG....GGGG......G.........GGGG......GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGG...GGGG......GGGGGGGGGGGGGGGGGGGGGGGGG.....GGGGGGGGGGGGGGGGGGGGGGGGGG....",
     "matchesGroundTruth": true
    }
@@ -1557,7 +1557,7 @@
    "reference": {
     "status": "ok",
     "upsideDown": false,
-    "orange": 5,
+    "orange": 1,
     "bubbles": "GGGGGGGGGGG.........GGG.......GGGGGGGG..GGGGGGG...GGGGGGG...GGGG......GGGGGG....G.........GGGGGGGGG.GGGGGGGGG.GGG.......GG........GGGGGGGGG.GGGGGG....GGGGG.....GGGGGGGG..GGGGGG....GGGGG.....GGGGGGGGGGGGGGGGGG..GGGGGGGG..G.........GGGGGGG...GGGGGGGG..GG........GGGGG..oo.Ooo.......GGG.......GGGGGGGG..",
     "matchesGroundTruth": true
    }
@@ -1639,7 +1639,7 @@
    "reference": {
     "status": "ok",
     "upsideDown": false,
-    "orange": 4,
+    "orange": 3,
     "bubbles": "GGGGGG....G.........GGGGGOGG..GGGGGG....GGGGGGGG..GG........GGGGOGGGOGGGGGGGG...GGGGGGGGGGGGGG......GGGGGGG...GGGGG.....GGGGG.....GGGG......GGGG...o..GGGGGGGGG.GGGGG.....GGG.......GGGGGGGGG.GG........GGGG......GGGGGGGGG.GGGGGGGGGGGGGGGGG...GGGGG.....GGGGG.....",
     "matchesGroundTruth": true
    }
@@ -1722,7 +1722,7 @@
    "reference": {
     "status": "ok",
     "upsideDown": false,
-    "orange": 11,
+    "orange": 10,
     "bubbles": "GGG.......GGG.......GGGGGGGGGGGGGG......GGGGG.....GGGGGGGGGGGGGG......GGGGGGG...GGGG......GG........GGGGGG....GGGG......GGGGGG....G.........GGGGG.....GG........G.........GGGGGGGGG.GGGG......GGGG......GG........GGGG......GGGGG.....G.........GGGGGGGGGGGGGGGG....GGGGGGOOOoOOOOGGGGGGGG........OOOGGGGGGG",
     "matchesGroundTruth": true
    }
