@@ -9,7 +9,7 @@ import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Each section rendered from the template PDF and shaded, upright and upside down; replace with real photos when they come. */
+/** Template renders (upright and upside down) and real photo crops of every section must read as shaded. */
 @RunWith(AndroidJUnit4::class)
 class NutritionV21TemplateTest {
     @Test
@@ -17,9 +17,9 @@ class NutritionV21TemplateTest {
         val summary = GoldenCrops(NUTRITION_V21_FORM, "golden/nutrition").read()
         val problems = summary.problems.joinToString("\n")
 
-        assertEquals(6, summary.photos)
+        assertEquals(15, summary.photos)
         assertEquals(problems, 0, summary.refused)
-        assertEquals(200, summary.values)
+        assertEquals(500, summary.values)
         assertEquals(problems, 0, summary.wrongValues)
         assertEquals(problems, 0, summary.wrongWithWhiteCentres)
         assertEquals(problems, 0, summary.wrongInPencil)
