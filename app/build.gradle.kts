@@ -218,6 +218,14 @@ android {
             buildConfigField("String", "BUILD_DATE", "\"" + getBuildDate() + "\"")
             buildConfigField("String", "GIT_SHA", "\"" + getCommitHash() + "\"")
         }
+        // Release build signed with the debug key, installed next to the official app.
+        create("omr") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".omr"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            buildConfigField("int", "MATOMO_ID", "2")
+        }
     }
     flavorDimensions += listOf("default")
 
@@ -286,8 +294,13 @@ androidComponents {
             variant.applicationId.set("${variant.applicationId.get()}.training")
         }
 
+        if (buildType == "release" || buildType == "omr") {
+            variant.packaging.jniLibs.excludes.addAll("lib/x86/**", "lib/x86_64/**")
+        }
+
         variant.outputs.forEach { output ->
             val suffix = when {
+                buildType == "omr" -> "-omr-ocr"
                 buildType == "release" && flavorName == "dhis2Training" -> "-training"
                 buildType == "release" && flavorName == "dhis2PlayServices" -> "-googlePlay"
                 buildType == "debug" -> "-${getBranchName()}"
