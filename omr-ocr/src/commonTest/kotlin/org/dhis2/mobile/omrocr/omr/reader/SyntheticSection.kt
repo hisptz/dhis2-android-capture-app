@@ -77,8 +77,10 @@ class SyntheticSection(
 
     private fun cellCentres(cellIndex: Int): List<Pair<Int, Int>> {
         val cell = section.cells[cellIndex]
-        return cell.rowsY.flatMap { fy ->
-            section.columnGroups[cell.columnGroup].map { fx -> (fx * width).roundToInt() to (fy * height).roundToInt() }
+        return cell.rowsY.indices.flatMap { row ->
+            section.columnGroups[cell.rowColumnGroups[row]].map { fx ->
+                (fx * width).roundToInt() to (cell.rowsY[row] * height).roundToInt()
+            }
         }
     }
 

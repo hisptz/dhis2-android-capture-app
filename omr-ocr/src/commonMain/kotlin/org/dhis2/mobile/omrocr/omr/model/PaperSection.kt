@@ -7,11 +7,12 @@ data class FractionBox(
     val bottom: Double,
 )
 
-/** One printed value: the bubbles on [rowsY] in [columnGroup]; [key] is "<section> | <row> | <column>". */
+/** One printed value: the bubbles on [rowsY], each row in its [rowColumnGroups] entry; [key] is "<section> | <row> | <column>". */
 data class Cell(
     val key: String,
     val rowsY: List<Double>,
     val columnGroup: Int,
+    val rowColumnGroups: List<Int> = List(rowsY.size) { columnGroup },
 )
 
 /** One printed tally section; positions are fractions of the crop between its corner markers. */
@@ -26,5 +27,5 @@ data class PaperSection(
     val titleBox: FractionBox,
     val cells: List<Cell>,
 ) {
-    val bubbleCount: Int get() = cells.sumOf { it.rowsY.size * columnGroups[it.columnGroup].size }
+    val bubbleCount: Int get() = cells.sumOf { cell -> cell.rowColumnGroups.sumOf { columnGroups[it].size } }
 }

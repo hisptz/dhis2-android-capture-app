@@ -32,6 +32,7 @@ internal class TallyBubbleReader(
     private val blurKernel = gaussianKernel(spec.blurSigma)
     private var ringX = 0
     private var ringY = 0
+    private var ringContrast = 0.0
 
     internal val bandSizes: List<Int> get() = listOf(inside.size, paper.size, ring.size, outside.size)
 
@@ -53,7 +54,7 @@ internal class TallyBubbleReader(
         require(section.bubbles == spec) { "Reader built for another bubble spec" }
         require(work.width == section.workWidth && work.height == section.workHeight) { "Work image isn't the section's work size" }
 
-        val upsideDown = isUpsideDown(work, section.titleBox)
+        val upsideDown = ringsSayUpsideDown(work, section) ?: isUpsideDown(work, section.titleBox)
         val image = if (upsideDown) work.rotated180() else work
         val blurred = image.blurred()
 
@@ -63,8 +64,9 @@ internal class TallyBubbleReader(
             section.cells.map { cell ->
                 var count = 0
                 var cellToCheck = false
-                for (fy in cell.rowsY) {
-                    for (fx in section.columnGroups[cell.columnGroup]) {
+                for (row in cell.rowsY.indices) {
+                    val fy = cell.rowsY[row]
+                    for (fx in section.columnGroups[cell.rowColumnGroups[row]]) {
                         val far = image.findRing((fx * image.width).roundToInt(), (fy * image.height).roundToInt())
                         val score = image.inkCover(blurred, ringX, ringY)
                         val counted = score >= spec.countedMin
@@ -90,6 +92,78 @@ internal class TallyBubbleReader(
         return SectionRead(cells = cells, bubbles = bubbles, upsideDown = upsideDown)
     }
 
+    /** Votes with the rings that have no partner when turned 180°: they line up only the right way up; null if too few or unclear. */
+    private fun ringsSayUpsideDown(
+        work: GrayImage,
+        section: PaperSection,
+    ): Boolean? {
+        val lone = loneRings(section, work.width, work.height)
+        val count = lone.size / 2
+        if (count < MIN_LONE_RINGS) return null
+        val upright = DoubleArray(count)
+        val turned = DoubleArray(count)
+        for (i in 0 until count) {
+            val x = lone[2 * i]
+            val y = lone[2 * i + 1]
+            work.findRing(x, y)
+            upright[i] = ringContrast
+            work.findRing(work.width - 1 - x, work.height - 1 - y)
+            turned[i] = ringContrast
+        }
+        upright.sort()
+        turned.sort()
+        val floor = RING_FLOOR * imagePercentile90(work)
+        val up = upright[count / 2]
+        val down = turned[count / 2]
+        return when {
+            up >= RING_RATIO * max(down, floor) -> false
+            down >= RING_RATIO * max(up, floor) -> true
+            else -> null
+        }
+    }
+
+    /** Work positions (x, y pairs) of the bubbles with no bubble near their 180° turned place. */
+    private fun loneRings(
+        section: PaperSection,
+        width: Int,
+        height: Int,
+    ): IntArray {
+        val xs = IntArray(section.bubbleCount)
+        val ys = IntArray(section.bubbleCount)
+        var n = 0
+        for (cell in section.cells) {
+            for (row in cell.rowsY.indices) {
+                for (fx in section.columnGroups[cell.rowColumnGroups[row]]) {
+                    xs[n] = (fx * width).roundToInt()
+                    ys[n] = (cell.rowsY[row] * height).roundToInt()
+                    n++
+                }
+            }
+        }
+        val reach = LONE_DISTANCE * LONE_DISTANCE
+        val lone = IntArray(2 * n)
+        var count = 0
+        for (i in 0 until n) {
+            val tx = width - 1 - xs[i]
+            val ty = height - 1 - ys[i]
+            var paired = false
+            for (j in 0 until n) {
+                val dx = xs[j] - tx
+                val dy = ys[j] - ty
+                if (dx * dx + dy * dy <= reach) {
+                    paired = true
+                    break
+                }
+            }
+            if (!paired) {
+                lone[2 * count] = xs[i]
+                lone[2 * count + 1] = ys[i]
+                count++
+            }
+        }
+        return lone.copyOf(2 * count)
+    }
+
     private fun isUpsideDown(
         work: GrayImage,
         titleBox: FractionBox,
@@ -103,7 +177,7 @@ internal class TallyBubbleReader(
         }
     }
 
-    /** Finds the ring centre near ([x], [y]) into [ringX], [ringY]; true when it is at the edge of the search. */
+    /** Finds the ring centre near ([x], [y]) into [ringX], [ringY], its strength into [ringContrast]; true when at the search edge. */
     private fun GrayImage.findRing(
         x: Int,
         y: Int,
@@ -123,6 +197,7 @@ internal class TallyBubbleReader(
         }
         ringX = x + bestDx
         ringY = y + bestDy
+        ringContrast = best
         return max(abs(bestDx), abs(bestDy)) == spec.ringReach
     }
 
@@ -224,6 +299,10 @@ internal class TallyBubbleReader(
     companion object {
         private const val ASPECT_TOLERANCE = 0.06
         private const val ORIENTATION_MARGIN = 0.03
+        private const val MIN_LONE_RINGS = 20
+        private const val LONE_DISTANCE = 8
+        private const val RING_RATIO = 2.0
+        private const val RING_FLOOR = 0.05
         private const val TITLE_DARK = 0.5
         private const val PAPER_PERCENTILE = 90.0
         private const val PAPER_MEDIAN = 50.0

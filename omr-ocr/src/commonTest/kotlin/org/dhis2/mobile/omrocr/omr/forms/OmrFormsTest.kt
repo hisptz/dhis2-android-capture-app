@@ -118,8 +118,11 @@ class OmrFormsTest {
             section.cells.filterNot { it.key.startsWith(prefix) }.forEach {
                 problems += "$name: cell key '${it.key}' does not start with '$prefix'"
             }
-            section.cells.filterNot { it.columnGroup in section.columnGroups.indices }.forEach {
+            section.cells.filterNot { cell -> cell.rowColumnGroups.all { it in section.columnGroups.indices } }.forEach {
                 problems += "$name: cell '${it.key}' uses a column group that does not exist"
+            }
+            section.cells.filter { it.rowColumnGroups.size != it.rowsY.size }.forEach {
+                problems += "$name: cell '${it.key}' has a column group count that does not match its rows"
             }
             val fractions =
                 section.columnGroups.flatten() + section.cells.flatMap { it.rowsY } +

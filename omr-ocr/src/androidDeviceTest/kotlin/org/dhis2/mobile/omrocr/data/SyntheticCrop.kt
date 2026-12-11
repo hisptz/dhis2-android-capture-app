@@ -31,9 +31,9 @@ internal object SyntheticCrop {
         }
         section.cells.forEachIndexed { index, cell ->
             val centres =
-                cell.rowsY.flatMap { fy ->
-                    section.columnGroups[cell.columnGroup].map { fx ->
-                        Point((fx * width).roundToInt().toDouble(), (fy * height).roundToInt().toDouble())
+                cell.rowsY.indices.flatMap { row ->
+                    section.columnGroups[cell.rowColumnGroups[row]].map { fx ->
+                        Point((fx * width).roundToInt().toDouble(), (cell.rowsY[row] * height).roundToInt().toDouble())
                     }
                 }
             centres.forEach { Imgproc.circle(crop, it, RING_RADIUS * SCALE, Scalar(INK), RING_WIDTH * SCALE) }
