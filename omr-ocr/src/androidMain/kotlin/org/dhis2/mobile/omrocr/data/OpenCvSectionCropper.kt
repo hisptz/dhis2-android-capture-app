@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Rect
 import androidx.core.graphics.createBitmap
 import org.dhis2.mobile.omrocr.ui.camera.FULL_FRAME
-import org.dhis2.mobile.omrocr.ui.camera.MarkerCandidate
 import org.dhis2.mobile.omrocr.ui.camera.SectionCorners
 import org.dhis2.mobile.omrocr.ui.camera.findSectionMarkers
 import org.dhis2.mobile.omrocr.ui.camera.rectangleAspect
@@ -16,8 +15,12 @@ import org.opencv.core.Point
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+
+/** Long sides (px) of the smaller copies searched, in turn, when worn corner markers aren't found at full size. */
+private val FALLBACK_LONG_SIDES = listOf(1600, 1300, 1100, 900, 800, 600)
 
 internal object OpenCvSectionCropper {
     fun crop(
@@ -46,18 +49,7 @@ internal object OpenCvSectionCropper {
         expected: SectionCorners? = null,
         area: Rect = FULL_FRAME,
     ): Mat? {
-        val markers = OpenCvCornerMarkerDetector.findMarkers(gray)
-        val candidates = markers.map { it.toCandidate(gray.cols(), gray.rows()) }
-        val section =
-            findSectionMarkers(
-                candidates = candidates,
-                frameAspect = gray.cols().toFloat() / gray.rows(),
-                area = area,
-                expected = expected,
-            ) ?: return null
-
-        fun MarkerCandidate.marker() = markers[candidates.indexOfFirst { it === this }]
-        val chosen = section.all.map { it.marker() }
+        val chosen = findCorners(gray, expected, area) ?: return null
         val middle = Point(chosen.sumOf { it.center.x } / chosen.size, chosen.sumOf { it.center.y } / chosen.size)
         val centres = chosen.map { it.center }
         val (topLeft, topRight, bottomRight, bottomLeft) = centres
@@ -108,6 +100,47 @@ internal object OpenCvSectionCropper {
         }
         return cropped
     }
+
+    /** The section's four markers in [gray]'s pixels; worn print breaks up at full size, so smaller copies are tried next. */
+    private fun findCorners(
+        gray: Mat,
+        expected: SectionCorners?,
+        area: Rect,
+    ): List<DetectedMarker>? {
+        findCornersAt(gray, expected, area)?.let { return it }
+        val longSide = max(gray.cols(), gray.rows())
+        for (side in FALLBACK_LONG_SIDES.filter { it < longSide }) {
+            val factor = side.toDouble() / longSide
+            val small = Mat()
+            try {
+                Imgproc.resize(gray, small, Size(gray.cols() * factor, gray.rows() * factor), 0.0, 0.0, Imgproc.INTER_AREA)
+                findCornersAt(small, expected, area)?.let { found -> return found.map { it.scaledBy(1 / factor) } }
+            } finally {
+                small.release()
+            }
+        }
+        return null
+    }
+
+    private fun findCornersAt(
+        gray: Mat,
+        expected: SectionCorners?,
+        area: Rect,
+    ): List<DetectedMarker>? {
+        val markers = OpenCvCornerMarkerDetector.findMarkers(gray)
+        val candidates = markers.map { it.toCandidate(gray.cols(), gray.rows()) }
+        val section =
+            findSectionMarkers(
+                candidates = candidates,
+                frameAspect = gray.cols().toFloat() / gray.rows(),
+                area = area,
+                expected = expected,
+            ) ?: return null
+        return section.all.map { chosen -> markers[candidates.indexOfFirst { it === chosen }] }
+    }
+
+    private fun DetectedMarker.scaledBy(factor: Double) =
+        copy(center = Point(center.x * factor, center.y * factor), corners = corners.map { Point(it.x * factor, it.y * factor) })
 
     /** [points] in the rectangle that [centres] become when straightened to [width] x [height]. */
     private fun rectified(

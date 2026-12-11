@@ -11,6 +11,8 @@ import org.dhis2.mobile.omrocr.ui.camera.SectionCorners
 import org.dhis2.mobile.omrocr.ui.camera.findSectionMarkers
 import org.opencv.core.CvType
 import org.opencv.core.Mat
+import org.opencv.core.Size
+import org.opencv.imgproc.Imgproc
 import java.util.concurrent.TimeUnit
 
 internal class CornerMarkerAnalyzer(
@@ -46,13 +48,36 @@ internal class CornerMarkerAnalyzer(
         val luminance = planes[0]
         val gray = Mat(height, width, CvType.CV_8UC1, luminance.buffer, luminance.rowStride.toLong())
         try {
-            val candidates =
-                OpenCvCornerMarkerDetector
-                    .findMarkers(gray)
-                    .map { marker -> marker.toCandidate(width, height, imageInfo.rotationDegrees) }
-            return findSectionMarkers(candidates, frameAspect, area)?.corners
+            findSectionIn(gray, frameAspect, area)?.let { return it }
+            // Worn markers are found at some sizes and not others, so a frame without a section gets two more tries.
+            for (factor in RETRY_SCALES) {
+                val scaled = Mat()
+                try {
+                    Imgproc.resize(gray, scaled, Size(width * factor, height * factor), 0.0, 0.0, Imgproc.INTER_LINEAR)
+                    findSectionIn(scaled, frameAspect, area)?.let { return it }
+                } finally {
+                    scaled.release()
+                }
+            }
+            return null
         } finally {
             gray.release()
         }
+    }
+
+    private fun ImageProxy.findSectionIn(
+        gray: Mat,
+        frameAspect: Float,
+        area: Rect,
+    ): SectionCorners? {
+        val candidates =
+            OpenCvCornerMarkerDetector
+                .findMarkers(gray)
+                .map { marker -> marker.toCandidate(gray.cols(), gray.rows(), imageInfo.rotationDegrees) }
+        return findSectionMarkers(candidates, frameAspect, area)?.corners
+    }
+
+    private companion object {
+        val RETRY_SCALES = listOf(0.85, 1.25)
     }
 }

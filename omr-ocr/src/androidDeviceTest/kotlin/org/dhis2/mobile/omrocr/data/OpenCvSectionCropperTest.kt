@@ -1,12 +1,14 @@
 package org.dhis2.mobile.omrocr.data
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import androidx.compose.ui.geometry.Offset
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.dhis2.mobile.omrocr.omr.forms.mnch.MnchV21Layout
 import org.dhis2.mobile.omrocr.ui.camera.SectionCorners
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -86,6 +88,16 @@ class OpenCvSectionCropperTest {
         assertTrue("A marker centre should be at the top-left", cropped.isDarkAtShare(markerMiddleX, markerMiddleY))
         assertTrue("A marker centre should be at the bottom-right", cropped.isDarkAtShare(1 - markerMiddleX, 1 - markerMiddleY))
         assertTrue("The reference mark should be near the top-left", cropped.isDarkAtShare(0.2, 0.25))
+    }
+
+    @Test
+    fun cropsARealPhotoWhoseWornCornerIsOnlyFoundAtASmallerSize() {
+        val photo = javaClass.classLoader!!.getResourceAsStream("photos/mnch-d-worn-corner.jpg").use { BitmapFactory.decodeStream(it) }
+
+        val cropped = OpenCvSectionCropper.crop(photo.toGray())!!
+
+        val aspect = cropped.cols().toDouble() / cropped.rows()
+        assertTrue("Expected MNCH D's aspect but was $aspect", abs(aspect / MnchV21Layout.SECTION_D.aspect - 1) < 0.06)
     }
 
     @Test
