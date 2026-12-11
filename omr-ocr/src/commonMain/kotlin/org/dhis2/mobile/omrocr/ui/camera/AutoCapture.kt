@@ -184,7 +184,7 @@ fun rotateNormalized(
     }
 
 class AutoCaptureTracker(
-    private val holdMillis: Long = 800,
+    private val holdMillis: Long = 500,
     private val maxCornerShift: Float = 0.02f,
     private val maxMissedFrames: Int = 3,
 ) {
