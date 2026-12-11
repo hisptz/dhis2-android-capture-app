@@ -1,5 +1,7 @@
 package org.dhis2.mobile.omrocr.omr.forms
 
+import org.dhis2.mobile.omrocr.omr.forms.mnch.MNCH_V21_FORM
+import org.dhis2.mobile.omrocr.omr.forms.nutrition.NUTRITION_V21_FORM
 import org.dhis2.mobile.omrocr.omr.forms.ri.RI_V21_FORM
 import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 import org.dhis2.mobile.omrocr.omr.model.OmrForm
@@ -15,7 +17,7 @@ internal data class FormForDataSet(
  * To add one: copy `forms/ri/` (Layout, Dhis2Ids, Form), add a golden test, and add it to [ALL].
  */
 internal object OmrForms {
-    val ALL: List<OmrForm> = listOf(RI_V21_FORM)
+    val ALL: List<OmrForm> = listOf(RI_V21_FORM, MNCH_V21_FORM, NUTRITION_V21_FORM)
 
     fun find(
         dataSetUid: String,

@@ -1,5 +1,7 @@
 package org.dhis2.mobile.omrocr.omr.reader
 
+import org.dhis2.mobile.omrocr.omr.forms.mnch.MnchV21Layout
+import org.dhis2.mobile.omrocr.omr.forms.nutrition.NutritionV21Layout
 import org.dhis2.mobile.omrocr.omr.forms.ri.RiV21Layout
 import org.dhis2.mobile.omrocr.omr.model.BubbleSpec
 import org.dhis2.mobile.omrocr.omr.model.PaperSection
@@ -165,6 +167,44 @@ class TallyBubbleReaderTest {
             }
 
         assertEquals(RefusalReason.ORIENTATION_UNCLEAR, failure.reason)
+    }
+
+    @Test
+    fun `the rings tell which way up a lopsided section is, even without a readable title`() {
+        val section = MnchV21Layout.SECTION_B
+        val upright = SyntheticSection(section, drawTitle = false).shade(cellIndex = 0, count = 4).shade(cellIndex = 17, count = 30).image()
+
+        val straight = reader.read(upright, section)
+        val turned = reader.read(upright.rotated180(), section)
+
+        assertFalse(straight.upsideDown)
+        assertTrue(turned.upsideDown)
+        assertEquals(straight.cells.map { it.count }, turned.cells.map { it.count })
+        assertEquals(30, turned.cells.last().count)
+    }
+
+    @Test
+    fun `a section whose rings look the same turned around still needs its title`() {
+        val section = NutritionV21Layout.SECTION_C
+
+        val failure =
+            assertFailsWith<SectionNotReadableException> {
+                reader.read(SyntheticSection(section, drawTitle = false).image(), section)
+            }
+
+        assertEquals(RefusalReason.ORIENTATION_UNCLEAR, failure.reason)
+    }
+
+    @Test
+    fun `a cell whose rows hold different bubbles counts across all of them`() {
+        val section = MnchV21Layout.SECTION_D
+        val iycf = section.cells.indexOfFirst { it.key == "D | IYCF counselling" }
+
+        val read = reader.read(SyntheticSection(section).shade(cellIndex = iycf, count = 27).image(), section)
+
+        assertEquals(52, section.cells[iycf].let { cell -> cell.rowColumnGroups.sumOf { section.columnGroups[it].size } })
+        assertEquals(27, read.cells[iycf].count)
+        assertEquals(27, read.cells.sumOf { it.count })
     }
 
     @Test
