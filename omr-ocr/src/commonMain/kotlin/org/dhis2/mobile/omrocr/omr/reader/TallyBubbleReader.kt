@@ -92,7 +92,7 @@ internal class TallyBubbleReader(
         return SectionRead(cells = cells, bubbles = bubbles, upsideDown = upsideDown)
     }
 
-    /** Votes with the rings that have no partner when turned 180°: they line up only the right way up; null if too few or unclear. */
+    /** Orientation from the rings with no 180° partner; null if too few or unclear. */
     private fun ringsSayUpsideDown(
         work: GrayImage,
         section: PaperSection,

@@ -19,7 +19,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/** Long sides (px) of the smaller copies searched, in turn, when worn corner markers aren't found at full size. */
+/** Long sides (px) of the smaller copies searched when worn markers aren't found at full size. */
 private val FALLBACK_LONG_SIDES = listOf(1600, 1300, 1100, 900, 800, 600)
 
 internal object OpenCvSectionCropper {
@@ -63,7 +63,7 @@ internal object OpenCvSectionCropper {
         val centresWidth = sqrt(sideWidth * sideHeight * aspect)
         val centresHeight = sqrt(sideWidth * sideHeight / aspect)
 
-        // Centres stay exact on a tilted page; each square's outer corner is a guess, so the margin is their average.
+        // Centres hold under tilt; outer corners are guesses, so the margin is their average.
         val (marginX, marginY) =
             rectified(centres, centresWidth, centresHeight, chosen.map { it.outerCorner(middle) }).let { outer ->
                 val (outerTopLeft, outerTopRight, outerBottomRight, outerBottomLeft) = outer
@@ -101,7 +101,7 @@ internal object OpenCvSectionCropper {
         return cropped
     }
 
-    /** The section's four markers in [gray]'s pixels; worn print breaks up at full size, so smaller copies are tried next. */
+    /** The section's four markers in [gray]'s pixels, also searching smaller copies for worn ones. */
     private fun findCorners(
         gray: Mat,
         expected: SectionCorners?,

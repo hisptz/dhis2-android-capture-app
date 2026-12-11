@@ -115,7 +115,7 @@ internal object OpenCvCornerMarkerDetector {
         )
     }
 
-    /** Outlines nest ink, paper, ink…: an odd depth is a paper hole, so worn print inside a square doesn't matter. */
+    /** Contours nest ink, paper, ink…, so an odd depth is a paper hole. */
     private fun isHole(
         links: IntArray,
         index: Int,

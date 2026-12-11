@@ -49,7 +49,7 @@ internal class CornerMarkerAnalyzer(
         val gray = Mat(height, width, CvType.CV_8UC1, luminance.buffer, luminance.rowStride.toLong())
         try {
             findSectionIn(gray, frameAspect, area)?.let { return it }
-            // Worn markers are found at some sizes and not others, so a frame without a section gets two more tries.
+            // Worn markers show at some sizes only, so retry at two other sizes.
             for (factor in RETRY_SCALES) {
                 val scaled = Mat()
                 try {

@@ -6,7 +6,7 @@ import kotlin.math.sqrt
 /** A phone main camera's focal length as a share of the photo's longest side (about 26 mm equivalent). */
 private const val FOCAL_SHARE_OF_LONGEST_SIDE = 0.75
 
-/** Width / height of the paper rectangle whose photographed corners these are, undoing the tilt (Zhang & He); null if degenerate. */
+/** Width / height of the photographed paper rectangle with the tilt undone (Zhang & He); null if degenerate. */
 internal fun rectangleAspect(
     topLeft: Pair<Double, Double>,
     topRight: Pair<Double, Double>,

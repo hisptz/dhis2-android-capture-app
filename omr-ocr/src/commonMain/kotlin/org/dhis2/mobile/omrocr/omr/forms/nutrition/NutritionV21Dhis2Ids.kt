@@ -23,7 +23,7 @@ internal object NutritionV21Dhis2Ids {
 /** Cell key of [NutritionV21Layout] to the data element and category option combo its count is saved to. */
 private val NUTRITION_TARGETS =
     mapOf(
-        // B - MUAC
+        // B - Nutritional assessment
         "B | MUAC >12.5 cm | 6-11m | Boys" to target(dataElement = "cOmIUCUxwZD", categoryOptionCombo = "ASzIKWiXlhL"),
         "B | MUAC >12.5 cm | 6-11m | Girls" to target(dataElement = "cOmIUCUxwZD", categoryOptionCombo = "uo1ZtoTNmF2"),
         "B | MUAC >12.5 cm | 12-59m | Boys" to target(dataElement = "cOmIUCUxwZD", categoryOptionCombo = "tdWlf8Sxbnb"),
