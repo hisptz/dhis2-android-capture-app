@@ -7,15 +7,15 @@
     <string name="form_scan_loading">Loading…</string>
     <string name="form_scan_processing">Reading the photo…</string>
     <string name="form_scan_saving">Saving…</string>
-    <string name="form_scan_failed">The photo could not be processed. Make sure the whole page is visible and try again.</string>
-    <string name="form_scan_setup_mismatch">The scan setup of this form does not match the data set on this phone. Ask your administrator.</string>
-    <string name="form_scan_permission_denied">Camera access is needed to scan the paper form. Allow it and try again.</string>
-    <string name="form_scan_camera_unavailable">Camera scanning is not available on this device.</string>
+    <string name="form_scan_failed">Couldn't read the photo. Try again.</string>
+    <string name="form_scan_setup_mismatch">This form isn't set up for scanning. Ask your administrator.</string>
+    <string name="form_scan_permission_denied">Allow camera access to scan the form.</string>
+    <string name="form_scan_camera_unavailable">This phone can't scan with its camera.</string>
     <string name="form_scan_processed_image">Processed paper form</string>
     <string name="form_scan_values_read">Values read: %1$d</string>
     <string name="form_scan_cell_to_check">Check this count</string>
     <string name="form_scan_save_values">Save and review values</string>
-    <string name="form_scan_save_failed">The values could not be saved. Try again.</string>
+    <string name="form_scan_save_failed">Couldn't save the values. Try again.</string>
     <string name="form_scan_sections_hint">Take one photo of each section of the paper form.</string>
     <string name="form_scan_photographing_section">%1$s section: %2$s</string>
     <string name="form_scan_no_photo">No photo yet</string>
@@ -25,9 +25,9 @@
         <item quantity="one">%1$d value to check (in orange). Retake the photo if it looks wrong.</item>
         <item quantity="other">%1$d values to check (in orange). Retake the photo if any look wrong.</item>
     </plurals>
-    <string name="form_scan_failed_wrong_shape">This photo does not match the section on the tile. Photograph the section printed on the tile you tapped, with its four corner squares in view.</string>
-    <string name="form_scan_failed_orientation">The photo is upside down or unclear. Retake it with the section title at the top.</string>
-    <string name="form_scan_failed_not_aligned">The bubbles could not be lined up with the form. Hold the phone flat above the section and retake the photo.</string>
+    <string name="form_scan_failed_wrong_shape">Couldn't find this section's 4 black corner squares. Retake with all 4 in the photo.</string>
+    <string name="form_scan_failed_orientation">Couldn't tell which way up the photo is. Retake with the title at the top.</string>
+    <string name="form_scan_failed_not_aligned">Couldn't line up the bubbles. Hold the phone steady and retake.</string>
     <string name="form_scan_view_photo">View photo</string>
     <string name="form_scan_section_photo">Photo of %1$s</string>
     <string name="form_scan_align_section">Fit the corner squares inside the frame</string>
@@ -44,10 +44,10 @@
     </plurals>
     <string name="form_scan_replace">Replace</string>
     <plurals name="form_scan_values_not_saved">
-        <item quantity="one">%1$d value could not be saved. Try again.</item>
-        <item quantity="other">%1$d values could not be saved. Try again.</item>
+        <item quantity="one">%1$d value wasn't saved. Try again.</item>
+        <item quantity="other">%1$d values weren't saved. Try again.</item>
     </plurals>
-    <string name="form_scan_not_editable_no_access">You do not have permission to enter data in this data set.</string>
-    <string name="form_scan_not_editable_closed">This period is closed for data entry, so scanned values cannot be saved.</string>
-    <string name="form_scan_not_editable_not_available">Data cannot be entered for this organisation unit, period and category options.</string>
+    <string name="form_scan_not_editable_no_access">You don't have access to enter data for this form.</string>
+    <string name="form_scan_not_editable_closed">This period is closed, so the values can't be saved.</string>
+    <string name="form_scan_not_editable_not_available">Data can't be entered for this place and period.</string>
 </resources>
