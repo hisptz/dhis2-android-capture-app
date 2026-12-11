@@ -41,6 +41,22 @@ class AutoCaptureTest {
     }
 
     @Test
+    fun `a tilted section, narrower and with smaller markers at the far side, is found`() {
+        val farScale = 0.75f
+        val tilted =
+            listOf(
+                marker(0.5f - 0.35f * farScale, 0.2f, size = 0.03f * farScale),
+                marker(0.5f + 0.35f * farScale, 0.2f, size = 0.03f * farScale),
+                marker(0.85f, 0.75f),
+                marker(0.15f, 0.75f),
+            )
+
+        val markers = findSectionMarkers(tilted.shuffled(), frameAspect = square)
+
+        assertEquals(SectionMarkers(tilted[0], tilted[1], tilted[2], tilted[3]), markers)
+    }
+
+    @Test
     fun `three markers are not enough`() {
         assertNull(findSectionMarkers(sectionMarkers.drop(1), frameAspect = square))
     }

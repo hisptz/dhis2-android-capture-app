@@ -86,6 +86,8 @@ fun findSectionMarkers(
     if (inside.size < 4) return null
 
     fun Offset.toPicture() = Offset(x * frameAspect, y)
+
+    fun MarkerCandidate.weighted() = center.toPicture() / size
     val minArea = area.width * frameAspect * area.height * MIN_SECTION_AREA_FRACTION
     val areaMiddle = area.center.toPicture()
 
@@ -106,13 +108,18 @@ fun findSectionMarkers(
                 if (abs(cosine) > MAX_CORNER_COSINE) continue
                 if (abs(toFirst.x * toSecond.y - toFirst.y * toSecond.x) < minArea) continue
 
-                val predicted = corner.center.toPicture() + toFirst + toSecond
+                val flat = corner.center.toPicture() + toFirst + toSecond
+                // Nearer markers look bigger, so weighting each by 1 / size follows a tilted page.
+                val depthWeight = 1f / first.size + 1f / second.size - 1f / corner.size
+                val tilted = if (depthWeight > 0f) (first.weighted() + second.weighted() - corner.weighted()) / depthWeight else flat
+
+                fun MarkerCandidate.offset() = min((center.toPicture() - flat).getDistance(), (center.toPicture() - tilted).getDistance())
                 val fourth =
                     inside
                         .filter { it !== corner && it !== first && it !== second }
-                        .minByOrNull { (it.center.toPicture() - predicted).getDistance() }
+                        .minByOrNull { it.offset() }
                         ?: continue
-                if ((fourth.center.toPicture() - predicted).getDistance() > shorterSide * MAX_FOURTH_CORNER_OFFSET) continue
+                if (fourth.offset() > shorterSide * MAX_FOURTH_CORNER_OFFSET) continue
 
                 val group = listOf(corner, first, second, fourth)
                 if (group.maxOf { it.size } / group.minOf { it.size } > MAX_MARKER_SIZE_RATIO) continue

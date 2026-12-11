@@ -9,7 +9,7 @@ import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** 60 app-cropped RI photos (57 sample sheets, 3 hurried phone photos) must read as on paper. */
+/** 63 app-cropped RI photos (59 sample sheets, 4 phone photos, one with a worn corner square) must read as on paper. */
 @RunWith(AndroidJUnit4::class)
 class RiV21GoldenTest {
     @Test
@@ -17,9 +17,9 @@ class RiV21GoldenTest {
         val summary = GoldenCrops(RI_V21_FORM, "golden/ri").read()
         val problems = summary.problems.joinToString("\n")
 
-        assertEquals(60, summary.photos)
+        assertEquals(63, summary.photos)
         assertEquals(problems, 0, summary.refused)
-        assertEquals(1300, summary.values)
+        assertEquals(1386, summary.values)
         assertEquals(problems, 0, summary.wrongValues)
         assertEquals(problems, 0, summary.wrongWithWhiteCentres)
         assertEquals(problems, 0, summary.wrongInPencil)

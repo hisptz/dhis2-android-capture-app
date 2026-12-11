@@ -19,6 +19,8 @@ import org.opencv.core.Mat
 import org.opencv.core.Rect
 import org.opencv.imgproc.Imgproc
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 @RunWith(AndroidJUnit4::class)
 class OpenCvSectionCropperTest {
@@ -67,6 +69,22 @@ class OpenCvSectionCropperTest {
 
         assertClose(sectionWidth, cropped.cols())
         assertClose(sectionHeight, cropped.rows())
+        assertTrue("The reference mark should be near the top-left", cropped.isDarkAtShare(0.2, 0.25))
+    }
+
+    @Test
+    fun straightensATiltedPhotoToTheSectionShape() {
+        val cropped = OpenCvSectionCropper.crop(photo().tilted(degrees = 20.0).toGray())!!
+
+        val aspect = cropped.cols().toFloat() / cropped.rows()
+        assertTrue(
+            "Expected the section's aspect ${sectionWidth / sectionHeight} but was $aspect",
+            abs(aspect - sectionWidth / sectionHeight) < 0.03f,
+        )
+        val markerMiddleX = markerSize / 2.0 / sectionWidth
+        val markerMiddleY = markerSize / 2.0 / sectionHeight
+        assertTrue("A marker centre should be at the top-left", cropped.isDarkAtShare(markerMiddleX, markerMiddleY))
+        assertTrue("A marker centre should be at the bottom-right", cropped.isDarkAtShare(1 - markerMiddleX, 1 - markerMiddleY))
         assertTrue("The reference mark should be near the top-left", cropped.isDarkAtShare(0.2, 0.25))
     }
 
@@ -138,6 +156,29 @@ class OpenCvSectionCropperTest {
     private fun Bitmap.rotated(degrees: Float): Bitmap =
         Bitmap.createBitmap(this, 0, 0, width, height, Matrix().apply { postRotate(degrees) }, true)
 
+    /** The photo of the page tilted by [degrees] around its middle, seen by a phone camera. */
+    private fun Bitmap.tilted(degrees: Double): Bitmap {
+        val focal = TILT_FOCAL_SHARE * maxOf(width, height)
+        val angle = Math.toRadians(degrees)
+        val flat = floatArrayOf(0f, 0f, width.toFloat(), 0f, width.toFloat(), height.toFloat(), 0f, height.toFloat())
+        val seen =
+            FloatArray(flat.size).also { points ->
+                for (i in flat.indices step 2) {
+                    val x = flat[i] - width / 2.0
+                    val y = flat[i + 1] - height / 2.0
+                    val depth = focal + y * sin(angle)
+                    points[i] = (focal * x / depth + width / 2.0).toFloat()
+                    points[i + 1] = (focal * y * cos(angle) / depth + height / 2.0).toFloat()
+                }
+            }
+        val tilted = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        Canvas(tilted).apply {
+            drawColor(Color.rgb(120, 100, 80))
+            drawBitmap(this@tilted, Matrix().apply { setPolyToPoly(flat, 0, seen, 0, 4) }, Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+        return tilted
+    }
+
     private fun Bitmap.toGray(): Mat {
         val rgba = Mat()
         val gray = Mat()
@@ -171,5 +212,9 @@ class OpenCvSectionCropperTest {
         actual: Int,
     ) {
         assertTrue("Expected about $expected but was $actual", abs(expected - actual) <= 4)
+    }
+
+    private companion object {
+        const val TILT_FOCAL_SHARE = 0.75
     }
 }

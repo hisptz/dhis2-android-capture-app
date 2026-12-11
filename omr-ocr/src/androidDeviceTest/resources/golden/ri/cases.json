@@ -548,6 +548,49 @@
    }
   },
   {
+   "file": "sample-04-D.png",
+   "section": "D",
+   "values": {
+    "D | BCG | Boys": "2",
+    "D | BCG | Girls": "6",
+    "D | OPV 1 | Boys": "6",
+    "D | OPV 1 | Girls": "3",
+    "D | OPV 2 | Boys": "10",
+    "D | OPV 2 | Girls": "9",
+    "D | OPV 3 | Boys": "1",
+    "D | OPV 3 | Girls": "7",
+    "D | IPV 1 | Boys": "3",
+    "D | IPV 1 | Girls": "10",
+    "D | IPV 2 | Boys": "2",
+    "D | IPV 2 | Girls": "1",
+    "D | Penta 1 | Boys": "8",
+    "D | Penta 1 | Girls": "8",
+    "D | Penta 2 | Boys": "2",
+    "D | Penta 2 | Girls": "1",
+    "D | Penta 3 | Boys": "4",
+    "D | Penta 3 | Girls": "10",
+    "D | PCV 1 | Boys": "9",
+    "D | PCV 1 | Girls": "5",
+    "D | PCV 2 | Boys": "5",
+    "D | PCV 2 | Girls": "8",
+    "D | PCV 3 | Boys": "3",
+    "D | PCV 3 | Girls": "1",
+    "D | Rota 1 | Boys": "5",
+    "D | Rota 1 | Girls": "2",
+    "D | Rota 2 | Boys": "6",
+    "D | Rota 2 | Girls": "4",
+    "D | MR 1 | Boys": "5",
+    "D | MR 1 | Girls": "2"
+   },
+   "reference": {
+    "status": "ok",
+    "upsideDown": false,
+    "orange": 0,
+    "bubbles": "GG........GGGGGG....GGGGGG....GGG.......GGGGGGGGGGGGGGGGGGG.G.........GGGGGGG...GGG.......GGGGGGGGGGGG........G.........GGGGGGGG..GGGGGGGG..GG........G.........GGGG......GGGGGGGGGGGGGGGGGGG.GGGGG.....GGGGG.....GGGGGGGG..GGG.......G.........GGGGG.....GG........GGGGGG....GGGG......GGGGG.....GG........",
+    "matchesGroundTruth": true
+   }
+  },
+  {
    "file": "sample-04-E.png",
    "section": "E",
    "values": {
@@ -971,6 +1014,49 @@
     "C | Rota 1 | Girls": "9",
     "C | Rota 2 | Boys": "9",
     "C | Rota 2 | Girls": "2"
+   }
+  },
+  {
+   "file": "sample-07-D.png",
+   "section": "D",
+   "values": {
+    "D | BCG | Boys": "5",
+    "D | BCG | Girls": "2",
+    "D | OPV 1 | Boys": "3",
+    "D | OPV 1 | Girls": "1",
+    "D | OPV 2 | Boys": "9",
+    "D | OPV 2 | Girls": "2",
+    "D | OPV 3 | Boys": "6",
+    "D | OPV 3 | Girls": "5",
+    "D | IPV 1 | Boys": "1",
+    "D | IPV 1 | Girls": "2",
+    "D | IPV 2 | Boys": "4",
+    "D | IPV 2 | Girls": "7",
+    "D | Penta 1 | Boys": "3",
+    "D | Penta 1 | Girls": "9",
+    "D | Penta 2 | Boys": "1",
+    "D | Penta 2 | Girls": "1",
+    "D | Penta 3 | Boys": "4",
+    "D | Penta 3 | Girls": "8",
+    "D | PCV 1 | Boys": "5",
+    "D | PCV 1 | Girls": "9",
+    "D | PCV 2 | Boys": "1",
+    "D | PCV 2 | Girls": "7",
+    "D | PCV 3 | Boys": "9",
+    "D | PCV 3 | Girls": "4",
+    "D | Rota 1 | Boys": "5",
+    "D | Rota 1 | Girls": "8",
+    "D | Rota 2 | Boys": "8",
+    "D | Rota 2 | Girls": "9",
+    "D | MR 1 | Boys": "8",
+    "D | MR 1 | Girls": "10"
+   },
+   "reference": {
+    "status": "ok",
+    "upsideDown": false,
+    "orange": 0,
+    "bubbles": "GGGGG.....GG........GGG.......G.........GGGGGGGGG.GG........GGGGGG....GGGGG.....G.........GG........GGGG......GGGGGGG...GGG.......GGGGGGGGG.G.........G.........GGGG......GGGGGGGG..GGGGG.....GGGGGGGGG.G.........GGGGGGG...GGGGGGGGG.GGGG......GGGGG.....GGGGGGGG..GGGGGGGG..GGGGGGGGG.GGGGGGGG..GGGGGGGGGG",
+    "matchesGroundTruth": true
    }
   },
   {
@@ -1659,6 +1745,38 @@
     "E | MR 1 | Girls": "7",
     "E | MR 2 | Boys": "8",
     "E | MR 2 | Girls": "1"
+   }
+  },
+  {
+   "file": "phone-04-F.png",
+   "section": "F",
+   "values": {
+    "F | OPV 1 | Boys": "4",
+    "F | OPV 1 | Girls": "10",
+    "F | OPV 2 | Boys": "5",
+    "F | OPV 2 | Girls": "5",
+    "F | OPV 3 | Boys": "1",
+    "F | OPV 3 | Girls": "5",
+    "F | IPV 1 | Boys": "5",
+    "F | IPV 1 | Girls": "10",
+    "F | IPV 2 | Boys": "2",
+    "F | IPV 2 | Girls": "6",
+    "F | Penta 1 | Boys": "10",
+    "F | Penta 1 | Girls": "1",
+    "F | Penta 2 | Boys": "1",
+    "F | Penta 2 | Girls": "1",
+    "F | Penta 3 | Boys": "8",
+    "F | Penta 3 | Girls": "8",
+    "F | PCV 1 | Boys": "9",
+    "F | PCV 1 | Girls": "10",
+    "F | PCV 2 | Boys": "9",
+    "F | PCV 2 | Girls": "8",
+    "F | PCV 3 | Boys": "4",
+    "F | PCV 3 | Girls": "1",
+    "F | MR 1 | Boys": "9",
+    "F | MR 1 | Girls": "2",
+    "F | MR 2 | Boys": "9",
+    "F | MR 2 | Girls": "2"
    }
   }
  ]

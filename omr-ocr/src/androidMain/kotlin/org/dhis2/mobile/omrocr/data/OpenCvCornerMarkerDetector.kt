@@ -94,8 +94,8 @@ internal object OpenCvCornerMarkerDetector {
     ): DetectedMarker? {
         val area = Imgproc.contourArea(contours[index])
         if (area < frameArea * MIN_CENTER_AREA_FRACTION || area > frameArea * MAX_CENTER_AREA_FRACTION) return null
+        if (isHole(links, index)) return null
         val square = contours[index].solidSquare(area) ?: return null
-        if (!ink.isDark(square.center.x, square.center.y)) return null
 
         var holeArea = 0.0
         var hole = links[index * 4 + 2]
@@ -113,6 +113,20 @@ internal object OpenCvCornerMarkerDetector {
             size = sqrt(gapWidth * gapHeight) / maxSide,
             corners = square.cornersScaledBy(gapScale * OUTER_TO_GAP_SIZE),
         )
+    }
+
+    /** Outlines nest ink, paper, ink…: an odd depth is a paper hole, so worn print inside a square doesn't matter. */
+    private fun isHole(
+        links: IntArray,
+        index: Int,
+    ): Boolean {
+        var depth = 0
+        var parent = links[index * 4 + 3]
+        while (parent >= 0) {
+            depth++
+            parent = links[parent * 4 + 3]
+        }
+        return depth % 2 == 1
     }
 
     private fun MatOfPoint.solidSquare(area: Double): RotatedRect? {
