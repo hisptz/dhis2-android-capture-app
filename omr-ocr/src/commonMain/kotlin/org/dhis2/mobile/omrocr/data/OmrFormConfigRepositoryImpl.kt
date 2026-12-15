@@ -4,6 +4,7 @@ import kotlinx.coroutines.CancellationException
 import org.dhis2.mobile.omrocr.domain.OmrFormConfigRepository
 import org.dhis2.mobile.omrocr.domain.OmrIdStore
 import org.dhis2.mobile.omrocr.domain.OmrTargetsChecker
+import org.dhis2.mobile.omrocr.domain.omrIdStoreKey
 import org.dhis2.mobile.omrocr.model.FormSection
 import org.dhis2.mobile.omrocr.model.OmrField
 import org.dhis2.mobile.omrocr.model.OmrFormConfig
@@ -59,7 +60,7 @@ internal class OmrFormConfigRepositoryImpl(
 
     private suspend fun loadStoredIdSet(form: OmrForm): Dhis2IdSet? =
         try {
-            val idSet = idStore?.entry(form.id)?.let { parseStoredIdSet(it, form) }
+            val idSet = idStore?.entry(omrIdStoreKey(form.id))?.let { parseStoredIdSet(it, form) }
             idSet?.takeIf { targetsChecker?.problems(it).isNullOrEmpty() }
         } catch (e: CancellationException) {
             throw e

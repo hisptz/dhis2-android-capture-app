@@ -3,6 +3,7 @@ package org.dhis2.mobile.omrocr.data
 import kotlinx.coroutines.test.runTest
 import org.dhis2.mobile.omrocr.domain.OmrTargetProblem
 import org.dhis2.mobile.omrocr.domain.OmrTargetsChecker
+import org.dhis2.mobile.omrocr.domain.omrIdStoreKey
 import org.dhis2.mobile.omrocr.model.FormSection
 import org.dhis2.mobile.omrocr.model.OmrField
 import org.dhis2.mobile.omrocr.model.OmrFormConfig
@@ -163,8 +164,8 @@ class OmrFormConfigRepositoryImplTest {
     private fun storedRepository(
         json: String,
         checker: OmrTargetsChecker = checker(emptyList()),
-    ) = OmrFormConfigRepositoryImpl(forms = listOf(form), idStore = { formId ->
-        json.takeIf { formId == form.id }
+    ) = OmrFormConfigRepositoryImpl(forms = listOf(form), idStore = { key ->
+        json.takeIf { key == omrIdStoreKey(form.id) }
     }, targetsChecker = checker)
 
     private fun checker(problems: List<OmrTargetProblem>) =

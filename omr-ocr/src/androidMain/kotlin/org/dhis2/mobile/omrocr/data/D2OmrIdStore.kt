@@ -11,12 +11,12 @@ internal class D2OmrIdStore(
     private val d2: D2,
     private val dispatcher: Dispatcher,
 ) : OmrIdStore {
-    override suspend fun entry(formId: String): String? =
+    override suspend fun entry(key: String): String? =
         withContext(dispatcher.io) {
             d2
                 .dataStoreModule()
                 .dataStore()
-                .value(OMR_ID_STORE_NAMESPACE, formId)
+                .value(OMR_ID_STORE_NAMESPACE, key)
                 .blockingGet()
                 ?.value()
         }
