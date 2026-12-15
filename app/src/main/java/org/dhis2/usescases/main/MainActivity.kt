@@ -21,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.app.NotificationCompat
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -52,6 +53,7 @@ import org.dhis2.utils.granularsync.SyncStatusDialog
 import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
+import java.io.File
 
 private const val FRAGMENT = "Fragment"
 private const val INIT_DATA_SYNC = "INIT_DATA_SYNC"
@@ -490,7 +492,13 @@ class MainActivity : ActivityGlobalAbstract() {
                     val ext = apkUri.path?.substringAfterLast(("."))
                     val type: String? = mime.getMimeTypeFromExtension(ext)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    setDataAndType(apkUri, type)
+                    val fileUri =
+                        if (apkUri.scheme == null || apkUri.scheme == "file") {
+                            FileProvider.getUriForFile(this@MainActivity, "$packageName.provider", File(apkUri.path!!))
+                        } else {
+                            apkUri
+                        }
+                    setDataAndType(fileUri, type)
                     startActivity(this)
                 }
         }
