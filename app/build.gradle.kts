@@ -63,7 +63,7 @@ val getBranchName by extra {
 }
 
 /** Raise by one for each new Dhis2 OMR test APK, so it installs as an update. */
-val OMR_BUILD_NUMBER = 3
+val OMR_BUILD_NUMBER = 4
 
 /** Digits and dots only, so the server's update check can compare it. */
 val omrVersionName = "${libs.versions.vName.get().substringBefore("-")}.$OMR_BUILD_NUMBER"
