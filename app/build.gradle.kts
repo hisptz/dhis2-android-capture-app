@@ -62,6 +62,12 @@ val getBranchName by extra {
     }
 }
 
+/** Raise by one for each new Dhis2 OMR test APK, so it installs as an update. */
+val OMR_BUILD_NUMBER = 3
+
+/** Digits and dots only, so the server's update check can compare it. */
+val omrVersionName = "${libs.versions.vName.get().substringBefore("-")}.$OMR_BUILD_NUMBER"
+
 base {
     archivesName.set("dhis2-v" + libs.versions.vName.get())
 }
@@ -130,6 +136,7 @@ android {
         buildConfigField("String", "SDK_VERSION", "\"" + libs.versions.dhis2sdk.get() + "\"")
         buildConfigField("String", "MATOMO_URL", "\"https://usage.analytics.dhis2.org/matomo.php\"")
         buildConfigField("long", "VERSION_CODE", "${defaultConfig.versionCode}")
+        buildConfigField("boolean", "ALLOW_SCREEN_CAPTURE", "false")
         buildConfigField("String", "VERSION_NAME", "\"${defaultConfig.versionName}\"")
         buildConfigField("String", "SENTRY_DSN", "\"${bitriseSentryDSN}\"")
 
@@ -225,6 +232,8 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             buildConfigField("int", "MATOMO_ID", "2")
+            buildConfigField("boolean", "ALLOW_SCREEN_CAPTURE", "true")
+            buildConfigField("String", "VERSION_NAME", "\"$omrVersionName\"")
         }
     }
     flavorDimensions += listOf("default")
@@ -294,13 +303,20 @@ androidComponents {
             variant.applicationId.set("${variant.applicationId.get()}.training")
         }
 
+        if (buildType == "omr") {
+            variant.outputs.forEach { output ->
+                output.versionCode.set(libs.versions.vCode.get().toInt() + OMR_BUILD_NUMBER)
+                output.versionName.set(omrVersionName)
+            }
+        }
+
         if (buildType == "release" || buildType == "omr") {
             variant.packaging.jniLibs.excludes.addAll("lib/x86/**", "lib/x86_64/**")
         }
 
         variant.outputs.forEach { output ->
             val suffix = when {
-                buildType == "omr" -> "-omr-ocr"
+                buildType == "omr" -> "-omr-ocr.$OMR_BUILD_NUMBER"
                 buildType == "release" && flavorName == "dhis2Training" -> "-training"
                 buildType == "release" && flavorName == "dhis2PlayServices" -> "-googlePlay"
                 buildType == "debug" -> "-${getBranchName()}"
