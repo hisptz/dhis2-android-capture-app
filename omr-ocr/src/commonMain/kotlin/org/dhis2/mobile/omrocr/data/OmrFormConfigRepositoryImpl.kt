@@ -1,6 +1,9 @@
 package org.dhis2.mobile.omrocr.data
 
+import kotlinx.coroutines.CancellationException
 import org.dhis2.mobile.omrocr.domain.OmrFormConfigRepository
+import org.dhis2.mobile.omrocr.domain.OmrIdStore
+import org.dhis2.mobile.omrocr.domain.OmrTargetsChecker
 import org.dhis2.mobile.omrocr.model.FormSection
 import org.dhis2.mobile.omrocr.model.OmrField
 import org.dhis2.mobile.omrocr.model.OmrFormConfig
@@ -10,22 +13,27 @@ import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 import org.dhis2.mobile.omrocr.omr.model.OmrForm
 import org.dhis2.mobile.omrocr.omr.model.PaperSection
 
-internal class HardCodedOmrFormConfigRepository(
+/** Built-in layouts with each form's ids from the server data store when they are valid, else the built-in ids. */
+internal class OmrFormConfigRepositoryImpl(
     private val forms: List<OmrForm> = OmrForms.ALL,
+    private val idStore: OmrIdStore? = null,
+    private val targetsChecker: OmrTargetsChecker? = null,
 ) : OmrFormConfigRepository {
-    override fun scanPages(dataSetUid: String): List<FormSection>? =
-        OmrForms.find(dataSetUid, forms)?.form?.sections?.map { section ->
+    private val storedIdSets = mutableMapOf<String, Dhis2IdSet?>()
+
+    override suspend fun scanPages(dataSetUid: String): List<FormSection>? =
+        find(dataSetUid)?.form?.sections?.map { section ->
             FormSection(uid = section.pageUid, displayName = section.title)
         }
 
-    override fun idSetFor(dataSetUid: String): Dhis2IdSet? = OmrForms.find(dataSetUid, forms)?.idSet
+    override suspend fun idSetFor(dataSetUid: String): Dhis2IdSet? = find(dataSetUid)?.idSet
 
-    override fun configFor(
+    override suspend fun configFor(
         dataSetUid: String,
         sectionUid: String?,
     ): OmrFormConfig? {
         val registered =
-            OmrForms.find(dataSetUid, forms)
+            find(dataSetUid)
                 ?: return OmrFormConfig(dataSetUid = dataSetUid, sectionUid = sectionUid, fields = emptyList())
         val section = registered.form.sections.firstOrNull { it.pageUid == sectionUid } ?: return null
         return OmrFormConfig(
@@ -35,6 +43,29 @@ internal class HardCodedOmrFormConfigRepository(
             paperSection = section,
         )
     }
+
+    private suspend fun find(dataSetUid: String): FormForDataSet? =
+        forms.firstNotNullOfOrNull { form ->
+            val idSet =
+                storedIdSet(form)?.takeIf { it.dataSetUid == dataSetUid }
+                    ?: form.idSets.firstOrNull { it.dataSetUid == dataSetUid }
+            idSet?.let { FormForDataSet(form, it) }
+        }
+
+    private suspend fun storedIdSet(form: OmrForm): Dhis2IdSet? {
+        if (form.id !in storedIdSets) storedIdSets[form.id] = loadStoredIdSet(form)
+        return storedIdSets[form.id]
+    }
+
+    private suspend fun loadStoredIdSet(form: OmrForm): Dhis2IdSet? =
+        try {
+            val idSet = idStore?.entry(form.id)?.let { parseStoredIdSet(it, form) }
+            idSet?.takeIf { targetsChecker?.problems(it).isNullOrEmpty() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
 
     private fun FormForDataSet.fieldsOf(section: PaperSection): List<OmrField> =
         section.cells.map { cell ->

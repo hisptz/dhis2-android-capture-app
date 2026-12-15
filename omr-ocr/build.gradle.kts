@@ -37,6 +37,7 @@ kotlin {
 
             dependencies {
                 implementation(project(":commonskmm"))
+                implementation(libs.kotlin.serialization.json)
 
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)

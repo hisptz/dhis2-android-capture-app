@@ -6,12 +6,12 @@ import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
 
 interface OmrFormConfigRepository {
     /** The printed sections to photograph, or null when the data set isn't read from paper. */
-    fun scanPages(dataSetUid: String): List<FormSection>?
+    suspend fun scanPages(dataSetUid: String): List<FormSection>?
 
     /** Where the counts of a data set read from paper are saved, or null when it isn't read from paper. */
-    fun idSetFor(dataSetUid: String): Dhis2IdSet?
+    suspend fun idSetFor(dataSetUid: String): Dhis2IdSet?
 
-    fun configFor(
+    suspend fun configFor(
         dataSetUid: String,
         sectionUid: String?,
     ): OmrFormConfig?

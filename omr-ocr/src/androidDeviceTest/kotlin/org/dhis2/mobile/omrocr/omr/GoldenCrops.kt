@@ -5,7 +5,7 @@ import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.runBlocking
-import org.dhis2.mobile.omrocr.data.HardCodedOmrFormConfigRepository
+import org.dhis2.mobile.omrocr.data.OmrFormConfigRepositoryImpl
 import org.dhis2.mobile.omrocr.data.OpenCvFormImageProcessor
 import org.dhis2.mobile.omrocr.data.OpenCvTallySectionReader
 import org.dhis2.mobile.omrocr.omr.model.OmrForm
@@ -42,12 +42,12 @@ internal class GoldenCrops(
     )
 
     private val processor = OpenCvFormImageProcessor()
-    private val configs = HardCodedOmrFormConfigRepository(forms = listOf(form))
+    private val configs = OmrFormConfigRepositoryImpl(forms = listOf(form))
     private val dataSetUid = form.idSets.first().dataSetUid
     private val pageUids =
         form.sections
             .map { it.id }
-            .zip(checkNotNull(configs.scanPages(dataSetUid)).map { it.uid })
+            .zip(checkNotNull(runBlocking { configs.scanPages(dataSetUid) }).map { it.uid })
             .toMap()
 
     fun read(): Summary =

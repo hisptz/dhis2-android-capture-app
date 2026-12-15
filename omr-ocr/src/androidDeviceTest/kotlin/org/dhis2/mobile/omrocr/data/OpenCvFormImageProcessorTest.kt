@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
 @RunWith(AndroidJUnit4::class)
 class OpenCvFormImageProcessorTest {
     private val processor = OpenCvFormImageProcessor()
-    private val configs = HardCodedOmrFormConfigRepository()
+    private val configs = OmrFormConfigRepositoryImpl()
 
     @Before
     fun loadOpenCv() {
@@ -90,7 +90,7 @@ class OpenCvFormImageProcessorTest {
             assertEquals(0, result.uncertainMarkCount)
         }
 
-    private fun riConfig(page: String): OmrFormConfig = checkNotNull(configs.configFor(RI_DATA_SET, page))
+    private suspend fun riConfig(page: String): OmrFormConfig = checkNotNull(configs.configFor(RI_DATA_SET, page))
 
     private fun photo(
         section: PaperSection,

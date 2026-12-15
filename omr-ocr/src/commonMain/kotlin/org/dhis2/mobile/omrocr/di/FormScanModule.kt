@@ -1,6 +1,6 @@
 package org.dhis2.mobile.omrocr.di
 
-import org.dhis2.mobile.omrocr.data.HardCodedOmrFormConfigRepository
+import org.dhis2.mobile.omrocr.data.OmrFormConfigRepositoryImpl
 import org.dhis2.mobile.omrocr.domain.CountScannedValueChanges
 import org.dhis2.mobile.omrocr.domain.GetFormSections
 import org.dhis2.mobile.omrocr.domain.GetNotEditableReason
@@ -18,7 +18,7 @@ val formScanModule =
     module {
         includes(formScanPlatformModule)
 
-        single<OmrFormConfigRepository> { HardCodedOmrFormConfigRepository() }
+        factory<OmrFormConfigRepository> { OmrFormConfigRepositoryImpl(idStore = getOrNull(), targetsChecker = get()) }
         factory { GetFormSections(repository = get(), configRepository = get(), targetsChecker = get()) }
         factory { ReadScannedForm(configRepository = get(), formImageProcessor = get()) }
         factory { SaveScannedValues(repository = get()) }

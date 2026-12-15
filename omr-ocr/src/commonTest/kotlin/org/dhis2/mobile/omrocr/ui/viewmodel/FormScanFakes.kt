@@ -34,11 +34,11 @@ class FakeConfigRepository : OmrFormConfigRepository {
     var pages: List<FormSection>? = null
     var idSet: Dhis2IdSet? = null
 
-    override fun scanPages(dataSetUid: String): List<FormSection>? = pages
+    override suspend fun scanPages(dataSetUid: String): List<FormSection>? = pages
 
-    override fun idSetFor(dataSetUid: String): Dhis2IdSet? = idSet
+    override suspend fun idSetFor(dataSetUid: String): Dhis2IdSet? = idSet
 
-    override fun configFor(
+    override suspend fun configFor(
         dataSetUid: String,
         sectionUid: String?,
     ): OmrFormConfig? =
