@@ -31,8 +31,8 @@ private val RI_V2_TARGETS =
         "B | Children vaccinated | Boys | 24-59m" to target(dataElement = "K4LB3bxabvR", categoryOptionCombo = "jLN5DG0d2U0"),
         "B | Children vaccinated | Girls | 24-59m" to target(dataElement = "K4LB3bxabvR", categoryOptionCombo = "rvl05UWuiih"),
         // C - Vaccinations (0-5m)
-        "C | BCG | Boys" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "z5dr6v7Sof3"),
-        "C | BCG | Girls" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "fXXdraBuvG0"),
+        "C | BCG | Boys" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "KQ7ZtJDoosJ"),
+        "C | BCG | Girls" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "RzOzet4d0YB"),
         "C | OPV 0 | Boys" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "KQ7ZtJDoosJ"),
         "C | OPV 0 | Girls" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "RzOzet4d0YB"),
         "C | OPV 1 | Boys" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "z5dr6v7Sof3"),
@@ -62,8 +62,8 @@ private val RI_V2_TARGETS =
         "C | Rota 2 | Boys" to target(dataElement = "jmrkvipyuKe", categoryOptionCombo = "hso5xkhau6f"),
         "C | Rota 2 | Girls" to target(dataElement = "jmrkvipyuKe", categoryOptionCombo = "OevoZIbHdgz"),
         // D - Vaccinations (6-11m)
-        "D | BCG | Boys" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "gzG6um4LCzk"),
-        "D | BCG | Girls" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "VvkGouIixwt"),
+        "D | BCG | Boys" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "Of9zjVxVrC4"),
+        "D | BCG | Girls" to target(dataElement = "lmjlXdESFpK", categoryOptionCombo = "s3v39gpe0qQ"),
         "D | OPV 1 | Boys" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "gzG6um4LCzk"),
         "D | OPV 1 | Girls" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "VvkGouIixwt"),
         "D | OPV 2 | Boys" to target(dataElement = "kqaoGw8lMNX", categoryOptionCombo = "RBh8aYFkF6x"),
