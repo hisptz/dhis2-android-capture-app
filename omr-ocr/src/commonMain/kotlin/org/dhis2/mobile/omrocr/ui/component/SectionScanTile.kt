@@ -74,7 +74,7 @@ fun SectionScanTile(
                                     )
                                 else -> stringResource(Res.string.form_scan_section_values, scan.valueCount)
                             },
-                        color = TextColor.OnSurfaceLight,
+                        color = if ((scan?.valuesToCheckCount ?: 0) > 0) TextColor.OnWarningContainer else TextColor.OnSurfaceLight,
                     ),
                 additionalInfoColumnState =
                     rememberAdditionalInfoColumnState(
