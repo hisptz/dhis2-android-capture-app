@@ -19,6 +19,7 @@ import org.dhis2.mobile.omrocr.resources.Res
 import org.dhis2.mobile.omrocr.resources.form_scan_no_photo
 import org.dhis2.mobile.omrocr.resources.form_scan_section_photo
 import org.dhis2.mobile.omrocr.resources.form_scan_section_values
+import org.dhis2.mobile.omrocr.resources.form_scan_section_values_to_check
 import org.dhis2.mobile.omrocr.resources.form_scan_take_photo
 import org.dhis2.mobile.omrocr.resources.form_scan_view_photo
 import org.dhis2.mobile.omrocr.ui.state.SectionScan
@@ -63,12 +64,17 @@ fun SectionScanTile(
                 description =
                     ListCardDescriptionModel(
                         text =
-                            if (scan == null) {
-                                stringResource(Res.string.form_scan_no_photo)
-                            } else {
-                                stringResource(Res.string.form_scan_section_values, scan.values.size)
+                            when {
+                                scan == null -> stringResource(Res.string.form_scan_no_photo)
+                                scan.valuesToCheckCount > 0 ->
+                                    stringResource(
+                                        Res.string.form_scan_section_values_to_check,
+                                        scan.valueCount,
+                                        scan.valuesToCheckCount,
+                                    )
+                                else -> stringResource(Res.string.form_scan_section_values, scan.valueCount)
                             },
-                        color = TextColor.OnSurfaceLight,
+                        color = if ((scan?.valuesToCheckCount ?: 0) > 0) TextColor.OnWarningContainer else TextColor.OnSurfaceLight,
                     ),
                 additionalInfoColumnState =
                     rememberAdditionalInfoColumnState(

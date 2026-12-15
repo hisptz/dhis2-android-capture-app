@@ -81,7 +81,7 @@ abstract class SessionManagerActivity :
             val screenShareAllowed =
                 serverComponent.userManager().isUserLoggedIn().blockingFirst() &&
                     !serverComponent.userManager().allowScreenShare()
-            if (!isTraining && screenShareAllowed) {
+            if (!isTraining && !BuildConfig.ALLOW_SCREEN_CAPTURE && screenShareAllowed) {
                 window.setFlags(
                     WindowManager.LayoutParams.FLAG_SECURE,
                     WindowManager.LayoutParams.FLAG_SECURE,

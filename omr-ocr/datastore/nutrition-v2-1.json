@@ -1,0 +1,405 @@
+{
+  "dataSetUid": "uiDBi6EW77T",
+  "targets": {
+    "B | MUAC >12.5 cm | 6-11m | Boys": {
+      "dataElement": "cOmIUCUxwZD",
+      "categoryOptionCombo": "ASzIKWiXlhL"
+    },
+    "B | MUAC >12.5 cm | 6-11m | Girls": {
+      "dataElement": "cOmIUCUxwZD",
+      "categoryOptionCombo": "uo1ZtoTNmF2"
+    },
+    "B | MUAC >12.5 cm | 12-59m | Boys": {
+      "dataElement": "cOmIUCUxwZD",
+      "categoryOptionCombo": "tdWlf8Sxbnb"
+    },
+    "B | MUAC >12.5 cm | 12-59m | Girls": {
+      "dataElement": "cOmIUCUxwZD",
+      "categoryOptionCombo": "dLgNLr0jPjG"
+    },
+    "B | MUAC 11.5-12.5 cm | 6-11m | Boys": {
+      "dataElement": "BNLvBhW8YrA",
+      "categoryOptionCombo": "ASzIKWiXlhL"
+    },
+    "B | MUAC 11.5-12.5 cm | 6-11m | Girls": {
+      "dataElement": "BNLvBhW8YrA",
+      "categoryOptionCombo": "uo1ZtoTNmF2"
+    },
+    "B | MUAC 11.5-12.5 cm | 12-59m | Boys": {
+      "dataElement": "BNLvBhW8YrA",
+      "categoryOptionCombo": "tdWlf8Sxbnb"
+    },
+    "B | MUAC 11.5-12.5 cm | 12-59m | Girls": {
+      "dataElement": "BNLvBhW8YrA",
+      "categoryOptionCombo": "dLgNLr0jPjG"
+    },
+    "B | MUAC <11.5 cm | 6-11m | Boys": {
+      "dataElement": "Z1XIe2y3R91",
+      "categoryOptionCombo": "ASzIKWiXlhL"
+    },
+    "B | MUAC <11.5 cm | 6-11m | Girls": {
+      "dataElement": "Z1XIe2y3R91",
+      "categoryOptionCombo": "uo1ZtoTNmF2"
+    },
+    "B | MUAC <11.5 cm | 12-59m | Boys": {
+      "dataElement": "Z1XIe2y3R91",
+      "categoryOptionCombo": "tdWlf8Sxbnb"
+    },
+    "B | MUAC <11.5 cm | 12-59m | Girls": {
+      "dataElement": "Z1XIe2y3R91",
+      "categoryOptionCombo": "dLgNLr0jPjG"
+    },
+    "B | Bilateral oedema | <6m | Boys": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "TeCWg5runGN"
+    },
+    "B | Bilateral oedema | <6m | Girls": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "WVpjGDThe1O"
+    },
+    "B | Bilateral oedema | 6-11m | Boys": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "ZDbcMFDq1fh"
+    },
+    "B | Bilateral oedema | 6-11m | Girls": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "k920NYbaJqU"
+    },
+    "B | Bilateral oedema | 12-59m | Boys": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "nLBHsOs4YHm"
+    },
+    "B | Bilateral oedema | 12-59m | Girls": {
+      "dataElement": "NvRJhx5NqLq",
+      "categoryOptionCombo": "ECvfenbq6ZF"
+    },
+    "B | <6m at-risk | Boys": {
+      "dataElement": "nFJNTGsRMr1",
+      "categoryOptionCombo": "OQCa3wX6WgE"
+    },
+    "B | <6m at-risk | Girls": {
+      "dataElement": "nFJNTGsRMr1",
+      "categoryOptionCombo": "N8o7vDuolIT"
+    },
+    "C | New admission | 6-11m | Males": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | New admission | 6-11m | Females": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | New admission | 12-59m | Males": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | New admission | 12-59m | Females": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Relapse | 6-11m | Males": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Relapse | 6-11m | Females": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Relapse | 12-59m | Males": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Relapse | 12-59m | Females": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Follow-up | 6-11m | Males": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Follow-up | 6-11m | Females": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Follow-up | 12-59m | Males": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Follow-up | 12-59m | Females": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Returned defaulter | 6-11m | Males": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Returned defaulter | 6-11m | Females": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Returned defaulter | 12-59m | Males": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Returned defaulter | 12-59m | Females": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Cured (Discharged) | 6-11m | Males": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Cured (Discharged) | 6-11m | Females": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Cured (Discharged) | 12-59m | Males": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Cured (Discharged) | 12-59m | Females": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Defaulted | 6-11m | Males": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Defaulted | 6-11m | Females": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Defaulted | 12-59m | Males": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Defaulted | 12-59m | Females": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Died | 6-11m | Males": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Died | 6-11m | Females": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Died | 12-59m | Males": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Died | 12-59m | Females": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Non-responder | 6-11m | Males": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Non-responder | 6-11m | Females": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Non-responder | 12-59m | Males": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Non-responder | 12-59m | Females": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Internal transfer (ITFC) | 6-11m | Males": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Internal transfer (ITFC) | 6-11m | Females": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Internal transfer (ITFC) | 12-59m | Males": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Internal transfer (ITFC) | 12-59m | Females": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "C | Referral (ATFC) | 6-11m | Males": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "ojuXaOjbLLw"
+    },
+    "C | Referral (ATFC) | 6-11m | Females": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "e99vjrizVz7"
+    },
+    "C | Referral (ATFC) | 12-59m | Males": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "I7GH0xCCspq"
+    },
+    "C | Referral (ATFC) | 12-59m | Females": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "BXTDcgJKGaX"
+    },
+    "D | New admission | 6-11m | Males": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | New admission | 6-11m | Females": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | New admission | 12-59m | Males": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | New admission | 12-59m | Females": {
+      "dataElement": "LpIWCmO8Zm1",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Relapse | 6-11m | Males": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Relapse | 6-11m | Females": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Relapse | 12-59m | Males": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Relapse | 12-59m | Females": {
+      "dataElement": "DMQOqCdusy8",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Follow-up | 6-11m | Males": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Follow-up | 6-11m | Females": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Follow-up | 12-59m | Males": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Follow-up | 12-59m | Females": {
+      "dataElement": "yQvyr317QeJ",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Returned defaulter | 6-11m | Males": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Returned defaulter | 6-11m | Females": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Returned defaulter | 12-59m | Males": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Returned defaulter | 12-59m | Females": {
+      "dataElement": "tpZPePPWUXg",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Cured (Discharged) | 6-11m | Males": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Cured (Discharged) | 6-11m | Females": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Cured (Discharged) | 12-59m | Males": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Cured (Discharged) | 12-59m | Females": {
+      "dataElement": "tOcppYaaGYR",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Defaulted | 6-11m | Males": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Defaulted | 6-11m | Females": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Defaulted | 12-59m | Males": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Defaulted | 12-59m | Females": {
+      "dataElement": "NxlKJWJsbk6",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Died | 6-11m | Males": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Died | 6-11m | Females": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Died | 12-59m | Males": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Died | 12-59m | Females": {
+      "dataElement": "CN09kkq08wW",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Non-responder | 6-11m | Males": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Non-responder | 6-11m | Females": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Non-responder | 12-59m | Males": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Non-responder | 12-59m | Females": {
+      "dataElement": "cPzM2r6hbgM",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Internal transfer (ITFC) | 6-11m | Males": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Internal transfer (ITFC) | 6-11m | Females": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Internal transfer (ITFC) | 12-59m | Males": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Internal transfer (ITFC) | 12-59m | Females": {
+      "dataElement": "KQ0wKKGAnJA",
+      "categoryOptionCombo": "sfs35ploHoc"
+    },
+    "D | Referral (ATFC) | 6-11m | Males": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "b5n3n5l3pKj"
+    },
+    "D | Referral (ATFC) | 6-11m | Females": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "HN1RZltho4W"
+    },
+    "D | Referral (ATFC) | 12-59m | Males": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "Is5K5M5uS1l"
+    },
+    "D | Referral (ATFC) | 12-59m | Females": {
+      "dataElement": "TsUwHeGy8uE",
+      "categoryOptionCombo": "sfs35ploHoc"
+    }
+  }
+}

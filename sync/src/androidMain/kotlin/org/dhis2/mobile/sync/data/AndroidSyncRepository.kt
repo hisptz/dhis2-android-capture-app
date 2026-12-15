@@ -296,6 +296,15 @@ internal class AndroidSyncRepository(
             d2.metadataModule().download().blockingForEach { progress ->
                 onProgressUpdate(ceil(progress.percentage() ?: 0.0).toInt())
             }
+            // Paper form scanning ids, editable on the server; a missing namespace must not fail the sync.
+            runCatching {
+                d2
+                    .dataStoreModule()
+                    .dataStoreDownloader()
+                    .byNamespace()
+                    .eq(OMR_ID_STORE_NAMESPACE)
+                    .blockingDownload()
+            }
             Result.success(Unit)
         }
 
@@ -591,3 +600,6 @@ internal class AndroidSyncRepository(
             else -> DataSyncProgressStatus.None
         }
 }
+
+/** Must match the omr-ocr module's namespace of the same name. */
+private const val OMR_ID_STORE_NAMESPACE = "omr-ocr"

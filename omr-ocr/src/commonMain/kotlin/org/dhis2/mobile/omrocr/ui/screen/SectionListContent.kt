@@ -20,13 +20,19 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import org.dhis2.mobile.omrocr.model.FormSection
+import org.dhis2.mobile.omrocr.model.NotEditableReason
 import org.dhis2.mobile.omrocr.resources.Res
+import org.dhis2.mobile.omrocr.resources.form_scan_not_editable_closed
+import org.dhis2.mobile.omrocr.resources.form_scan_not_editable_no_access
+import org.dhis2.mobile.omrocr.resources.form_scan_not_editable_not_available
 import org.dhis2.mobile.omrocr.resources.form_scan_save_failed
 import org.dhis2.mobile.omrocr.resources.form_scan_save_values
 import org.dhis2.mobile.omrocr.resources.form_scan_sections_hint
+import org.dhis2.mobile.omrocr.resources.form_scan_values_not_saved
 import org.dhis2.mobile.omrocr.ui.component.SectionScanTile
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.dhis2.mobile.omrocr.ui.state.FormScanUiState
+import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.dhis2.mobile.omrocr.ui.state.SectionScan
 import org.dhis2.mobile.omrocr.ui.state.SectionScanUiModel
 import org.hisp.dhis.mobile.ui.designsystem.component.Button
@@ -36,6 +42,8 @@ import org.hisp.dhis.mobile.ui.designsystem.theme.DHIS2Theme
 import org.hisp.dhis.mobile.ui.designsystem.theme.Spacing
 import org.hisp.dhis.mobile.ui.designsystem.theme.SurfaceColor
 import org.hisp.dhis.mobile.ui.designsystem.theme.TextColor
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 const val SAVE_SCANNED_VALUES_BUTTON_TAG = "SAVE_SCANNED_VALUES_BUTTON"
@@ -76,9 +84,7 @@ fun SectionListContent(
                 enabled = uiState.canSave,
                 onClick = onSaveClick,
             )
-            if (uiState.saveFailed) {
-                SaveFailedText()
-            }
+            uiState.saveError?.let { SaveErrorText(it) }
         }
     }
 }
@@ -116,13 +122,25 @@ internal fun SaveValuesButton(
 }
 
 @Composable
-internal fun SaveFailedText() {
+internal fun SaveErrorText(error: SaveError) {
     Text(
-        text = stringResource(Res.string.form_scan_save_failed),
+        text =
+            when (error) {
+                SaveError.Failed -> stringResource(Res.string.form_scan_save_failed)
+                is SaveError.ValuesNotSaved -> pluralStringResource(Res.plurals.form_scan_values_not_saved, error.count, error.count)
+                is SaveError.NotEditable -> stringResource(error.reason.message())
+            },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.error,
     )
 }
+
+internal fun NotEditableReason.message(): StringResource =
+    when (this) {
+        NotEditableReason.NO_WRITE_ACCESS -> Res.string.form_scan_not_editable_no_access
+        NotEditableReason.PERIOD_CLOSED -> Res.string.form_scan_not_editable_closed
+        NotEditableReason.NOT_AVAILABLE -> Res.string.form_scan_not_editable_not_available
+    }
 
 @Preview
 @Composable

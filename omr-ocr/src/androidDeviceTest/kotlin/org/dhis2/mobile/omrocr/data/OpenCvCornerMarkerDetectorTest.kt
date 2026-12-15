@@ -75,6 +75,27 @@ class OpenCvCornerMarkerDetectorTest {
     }
 
     @Test
+    fun findsAMarkerWhoseCentreIsWornWhite() {
+        val frame = sectionFrame()
+        val (left, top) = markerTopLefts[3]
+        val middle = markerSize / 2
+        Canvas(frame).drawRect(
+            left + middle - 2f,
+            top + middle - 2f,
+            left + middle + 2f,
+            top + middle + 2f,
+            Paint().apply {
+                color =
+                    Color.rgb(225, 225, 220)
+            },
+        )
+
+        val markers = OpenCvCornerMarkerDetector.findMarkers(frame.toGray())
+
+        assertEquals(4, markers.size)
+    }
+
+    @Test
     fun ignoresFilledBubblesPackedTogether() {
         val frame = Bitmap.createBitmap(640, 480, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(frame).apply { drawColor(Color.rgb(225, 225, 220)) }

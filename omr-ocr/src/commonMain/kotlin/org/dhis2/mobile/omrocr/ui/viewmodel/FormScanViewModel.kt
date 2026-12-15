@@ -10,12 +10,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import org.dhis2.mobile.commons.extensions.launchUseCase
+import org.dhis2.mobile.omrocr.domain.CountScannedValueChanges
 import org.dhis2.mobile.omrocr.domain.GetFormSections
+import org.dhis2.mobile.omrocr.domain.GetNotEditableReason
 import org.dhis2.mobile.omrocr.domain.ReadScannedForm
 import org.dhis2.mobile.omrocr.domain.SaveScannedValues
+import org.dhis2.mobile.omrocr.domain.ScanSetupException
+import org.dhis2.mobile.omrocr.model.DataSetNotEditableException
 import org.dhis2.mobile.omrocr.model.FormScanParameters
+import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
 import org.dhis2.mobile.omrocr.ui.state.FormScanUiState
+import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.dhis2.mobile.omrocr.ui.state.SectionScan
 import org.dhis2.mobile.omrocr.ui.state.SectionScanUiModel
 
@@ -24,6 +31,8 @@ class FormScanViewModel(
     private val getFormSections: GetFormSections,
     private val readScannedForm: ReadScannedForm,
     private val saveScannedValues: SaveScannedValues,
+    private val countScannedValueChanges: CountScannedValueChanges,
+    private val getNotEditableReason: GetNotEditableReason,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormScanUiState(dataSetName = parameters.dataSetName))
     val uiState: StateFlow<FormScanUiState> = _uiState.asStateFlow()
@@ -33,7 +42,17 @@ class FormScanViewModel(
 
     init {
         launchUseCase {
-            val sections = getFormSections(parameters.dataSetUid).getOrNull().orEmpty()
+            val notEditableReason = getNotEditableReason(parameters).getOrNull()
+            if (notEditableReason != null) {
+                _uiState.update { it.copy(isLoadingSections = false, step = FormScanStep.NotEditable(notEditableReason)) }
+                return@launchUseCase
+            }
+            val result = getFormSections(parameters.dataSetUid)
+            if (result.exceptionOrNull() is ScanSetupException) {
+                _uiState.update { it.copy(isLoadingSections = false, step = FormScanStep.ScanSetupMismatch) }
+                return@launchUseCase
+            }
+            val sections = result.getOrNull().orEmpty()
             _uiState.update { state ->
                 if (sections.isEmpty()) {
                     state.copy(
@@ -68,7 +87,11 @@ class FormScanViewModel(
                 ),
             ).fold(
                 onSuccess = { result ->
-                    val scan = SectionScan(previewImage = result.previewImage, values = result.values)
+                    val scan =
+                        SectionScan(
+                            previewImage = result.previewImage,
+                            values = result.values,
+                        )
                     _uiState.update { state ->
                         if (sectionUid == null) {
                             state.copy(
@@ -90,8 +113,9 @@ class FormScanViewModel(
                         }
                     }
                 },
-                onFailure = {
-                    _uiState.update { it.copy(step = FormScanStep.ScanFailed(sectionUid)) }
+                onFailure = { error ->
+                    val reason = (error as? SectionNotReadableException)?.reason
+                    _uiState.update { it.copy(step = FormScanStep.ScanFailed(sectionUid, reason)) }
                 },
             )
         }
@@ -130,8 +154,12 @@ class FormScanViewModel(
     fun onBack() {
         val state = _uiState.value
         if (state.isSaving) return
+        if (state.replaceConfirmationCount != null) {
+            onReplaceDismissed()
+            return
+        }
         when (val step = state.step) {
-            FormScanStep.Loading -> exit()
+            FormScanStep.Loading, FormScanStep.ScanSetupMismatch, is FormScanStep.NotEditable -> exit()
             FormScanStep.SectionList ->
                 if (state.hasAnyScan) showDiscardConfirmation() else exit()
             is FormScanStep.Camera -> returnToListOrExit(step.sectionUid)
@@ -165,13 +193,42 @@ class FormScanViewModel(
     fun onSaveClick() {
         val state = _uiState.value
         if (!state.canSave) return
-        val values =
-            state.singleScan?.values
-                ?: state.sections.mapNotNull { it.scan }.flatMap { it.values }
-        _uiState.update { it.copy(isSaving = true, saveFailed = false) }
+        val values = state.valuesToSave
+        _uiState.update { it.copy(isSaving = true, saveError = null) }
         launchUseCase {
-            saveScannedValues(SaveScannedValues.Input(parameters = parameters, values = values)).fold(
-                onSuccess = {
+            countScannedValueChanges(SaveScannedValues.Input(parameters = parameters, values = values)).fold(
+                onSuccess = { changes ->
+                    if (changes > 0) {
+                        _uiState.update { it.copy(isSaving = false, replaceConfirmationCount = changes) }
+                    } else {
+                        save(values)
+                    }
+                },
+                onFailure = {
+                    _uiState.update { it.copy(isSaving = false, saveError = SaveError.Failed) }
+                },
+            )
+        }
+    }
+
+    fun onReplaceConfirmed() {
+        val state = _uiState.value
+        if (state.replaceConfirmationCount == null || state.isSaving) return
+        val values = state.valuesToSave
+        _uiState.update { it.copy(replaceConfirmationCount = null, isSaving = true) }
+        launchUseCase { save(values) }
+    }
+
+    fun onReplaceDismissed() {
+        _uiState.update { it.copy(replaceConfirmationCount = null) }
+    }
+
+    private suspend fun save(values: List<ScannedDataValue>) {
+        saveScannedValues(SaveScannedValues.Input(parameters = parameters, values = values)).fold(
+            onSuccess = { summary ->
+                if (summary.failedCount > 0) {
+                    _uiState.update { it.copy(isSaving = false, saveError = SaveError.ValuesNotSaved(summary.failedCount)) }
+                } else {
                     _uiState.update { current ->
                         current.copy(
                             sections = current.sections.map { model -> model.copy(scan = null) },
@@ -180,12 +237,13 @@ class FormScanViewModel(
                             step = FormScanStep.Saved,
                         )
                     }
-                },
-                onFailure = {
-                    _uiState.update { it.copy(isSaving = false, saveFailed = true) }
-                },
-            )
-        }
+                }
+            },
+            onFailure = { error ->
+                val saveError = (error as? DataSetNotEditableException)?.let { SaveError.NotEditable(it.reason) } ?: SaveError.Failed
+                _uiState.update { it.copy(isSaving = false, saveError = saveError) }
+            },
+        )
     }
 
     private fun returnToListOrExit(sectionUid: String?) {

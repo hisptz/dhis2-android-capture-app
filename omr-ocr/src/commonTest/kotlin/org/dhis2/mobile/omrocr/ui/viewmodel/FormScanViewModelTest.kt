@@ -11,14 +11,24 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import org.dhis2.mobile.omrocr.domain.CountScannedValueChanges
 import org.dhis2.mobile.omrocr.domain.GetFormSections
+import org.dhis2.mobile.omrocr.domain.GetNotEditableReason
+import org.dhis2.mobile.omrocr.domain.OmrTargetProblem
 import org.dhis2.mobile.omrocr.domain.ReadScannedForm
 import org.dhis2.mobile.omrocr.domain.SaveScannedValues
+import org.dhis2.mobile.omrocr.model.DataSetNotEditableException
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.model.FormScanResult
 import org.dhis2.mobile.omrocr.model.FormSection
+import org.dhis2.mobile.omrocr.model.NotEditableReason
 import org.dhis2.mobile.omrocr.model.ScannedDataValue
+import org.dhis2.mobile.omrocr.omr.model.Dhis2IdSet
+import org.dhis2.mobile.omrocr.omr.model.Dhis2Target
+import org.dhis2.mobile.omrocr.omr.reader.RefusalReason
+import org.dhis2.mobile.omrocr.omr.reader.SectionNotReadableException
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
+import org.dhis2.mobile.omrocr.ui.state.SaveError
 import org.mockito.kotlin.mock
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -37,6 +47,7 @@ class FormScanViewModelTest {
     private val configRepository = FakeConfigRepository()
     private val sectionsRepository = FakeSectionsRepository()
     private val valuesRepository = FakeScannedValuesRepository()
+    private val targetsChecker = FakeTargetsChecker()
 
     private val parameters =
         FormScanParameters(
@@ -63,9 +74,16 @@ class FormScanViewModelTest {
     private fun createViewModel() =
         FormScanViewModel(
             parameters = parameters,
-            getFormSections = GetFormSections(repository = sectionsRepository),
+            getFormSections =
+                GetFormSections(
+                    repository = sectionsRepository,
+                    configRepository = configRepository,
+                    targetsChecker = targetsChecker,
+                ),
             readScannedForm = ReadScannedForm(configRepository = configRepository, formImageProcessor = processor),
             saveScannedValues = SaveScannedValues(repository = valuesRepository),
+            countScannedValueChanges = CountScannedValueChanges(repository = valuesRepository),
+            getNotEditableReason = GetNotEditableReason(repository = valuesRepository),
         )
 
     private fun value(
@@ -122,6 +140,24 @@ class FormScanViewModelTest {
 
             assertEquals(FormScanStep.Camera(null), viewModel.uiState.value.step)
             assertFalse(viewModel.uiState.value.isLoadingSections)
+        }
+
+    @Test
+    fun `a form whose ids do not fit the data set shows the setup error and back exits`() =
+        runTest(testDispatcher) {
+            configRepository.pages = listOf(sectionA)
+            configRepository.idSet = Dhis2IdSet(name = "Form", dataSetUid = "dataSetUid", targets = emptyMap())
+            targetsChecker.problems = listOf(OmrTargetProblem("A | Row", Dhis2Target("de", "coc"), OmrTargetProblem.Reason.GREYED_FIELD))
+            val viewModel = createViewModel()
+            val exits = collectExit(viewModel)
+            advanceUntilIdle()
+
+            assertEquals(FormScanStep.ScanSetupMismatch, viewModel.uiState.value.step)
+            assertFalse(viewModel.uiState.value.hasSections)
+
+            viewModel.onBack()
+
+            assertEquals(1, exits.size)
         }
 
     @Test
@@ -225,6 +261,39 @@ class FormScanViewModelTest {
         }
 
     @Test
+    fun `a section scan counts every value read and the values to check`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            val scanResult = result(value("de1", "3"), value("de2", "0"), value("de3", "12").copy(toCheck = true))
+
+            scanSection(viewModel, sectionA.uid, scanResult)
+
+            val scan =
+                assertNotNull(
+                    viewModel.uiState.value.sections
+                        .first { it.section.uid == sectionA.uid }
+                        .scan,
+                )
+            assertEquals(3, scan.valueCount)
+            assertEquals(1, scan.valuesToCheckCount)
+        }
+
+    @Test
+    fun `a refused photo says why and try again reopens the camera for that section`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            processor.failure = SectionNotReadableException(RefusalReason.ORIENTATION_UNCLEAR)
+
+            viewModel.onCaptureSectionClick(sectionB.uid)
+            viewModel.onImageCaptured(mock())
+            advanceUntilIdle()
+
+            assertEquals(FormScanStep.ScanFailed(sectionB.uid, RefusalReason.ORIENTATION_UNCLEAR), viewModel.uiState.value.step)
+            viewModel.onTryAgainClick()
+            assertEquals(FormScanStep.Camera(sectionB.uid), viewModel.uiState.value.step)
+        }
+
+    @Test
     fun `camera permission denied shows the permission step`() =
         runTest(testDispatcher) {
             val viewModel = sectionViewModel()
@@ -280,10 +349,114 @@ class FormScanViewModelTest {
             advanceUntilIdle()
 
             val state = viewModel.uiState.value
-            assertTrue(state.saveFailed)
+            assertEquals(SaveError.Failed, state.saveError)
             assertFalse(state.isSaving)
             assertEquals(FormScanStep.SectionList, state.step)
             assertNotNull(state.sections.first { it.section.uid == sectionA.uid }.scan)
+        }
+
+    @Test
+    fun `values that would replace stored ones ask first and replace saves them`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            val valueA = value("de1", "3")
+            scanSection(viewModel, sectionA.uid, result(valueA))
+            valuesRepository.changes = 2
+
+            viewModel.onSaveClick()
+            advanceUntilIdle()
+
+            assertEquals(2, viewModel.uiState.value.replaceConfirmationCount)
+            assertFalse(viewModel.uiState.value.canSave)
+            assertTrue(valuesRepository.savedRequests.isEmpty())
+
+            viewModel.onReplaceConfirmed()
+            viewModel.onReplaceConfirmed()
+            advanceUntilIdle()
+
+            assertEquals(listOf(parameters to listOf(valueA)), valuesRepository.savedRequests)
+            assertNull(viewModel.uiState.value.replaceConfirmationCount)
+            assertEquals(FormScanStep.Saved, viewModel.uiState.value.step)
+        }
+
+    @Test
+    fun `cancelling the replace confirmation saves nothing and keeps the scans`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            scanSection(viewModel, sectionA.uid, result(value("de1", "3")))
+            valuesRepository.changes = 1
+            viewModel.onSaveClick()
+            advanceUntilIdle()
+
+            viewModel.onBack()
+            advanceUntilIdle()
+
+            val state = viewModel.uiState.value
+            assertNull(state.replaceConfirmationCount)
+            assertFalse(state.showDiscardConfirmation)
+            assertTrue(valuesRepository.savedRequests.isEmpty())
+            assertEquals(FormScanStep.SectionList, state.step)
+            assertTrue(state.canSave)
+        }
+
+    @Test
+    fun `saving twice while a save is running saves once`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            scanSection(viewModel, sectionA.uid, result(value("de1", "3")))
+
+            viewModel.onSaveClick()
+            viewModel.onSaveClick()
+            advanceUntilIdle()
+
+            assertEquals(1, valuesRepository.countRequests.size)
+            assertEquals(1, valuesRepository.savedRequests.size)
+        }
+
+    @Test
+    fun `values that could not be saved are reported and the scans stay`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            scanSection(viewModel, sectionA.uid, result(value("de1", "3"), value("de2", "4")))
+            valuesRepository.failedCount = 1
+
+            viewModel.onSaveClick()
+            advanceUntilIdle()
+
+            val state = viewModel.uiState.value
+            assertEquals(SaveError.ValuesNotSaved(1), state.saveError)
+            assertEquals(FormScanStep.SectionList, state.step)
+            assertNotNull(state.sections.first { it.section.uid == sectionA.uid }.scan)
+            assertTrue(state.canSave)
+        }
+
+    @Test
+    fun `a data set that became read only on save reports why`() =
+        runTest(testDispatcher) {
+            val viewModel = sectionViewModel()
+            scanSection(viewModel, sectionA.uid, result(value("de1", "3")))
+            valuesRepository.failure = DataSetNotEditableException(NotEditableReason.PERIOD_CLOSED)
+
+            viewModel.onSaveClick()
+            advanceUntilIdle()
+
+            assertEquals(SaveError.NotEditable(NotEditableReason.PERIOD_CLOSED), viewModel.uiState.value.saveError)
+        }
+
+    @Test
+    fun `a data set that cannot be edited says why before any photo and back exits`() =
+        runTest(testDispatcher) {
+            valuesRepository.notEditableReason = NotEditableReason.NO_WRITE_ACCESS
+            sectionsRepository.sections = listOf(sectionA)
+            val viewModel = createViewModel()
+            val exits = collectExit(viewModel)
+            advanceUntilIdle()
+
+            assertEquals(FormScanStep.NotEditable(NotEditableReason.NO_WRITE_ACCESS), viewModel.uiState.value.step)
+
+            viewModel.onBack()
+
+            assertEquals(1, exits.size)
         }
 
     @Test

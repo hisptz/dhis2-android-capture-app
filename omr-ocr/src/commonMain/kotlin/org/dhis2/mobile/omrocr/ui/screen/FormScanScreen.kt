@@ -30,17 +30,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import org.dhis2.mobile.omrocr.model.FormScanParameters
 import org.dhis2.mobile.omrocr.model.FormSection
+import org.dhis2.mobile.omrocr.omr.reader.RefusalReason
 import org.dhis2.mobile.omrocr.resources.Res
 import org.dhis2.mobile.omrocr.resources.form_scan_back
 import org.dhis2.mobile.omrocr.resources.form_scan_failed
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_not_aligned
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_orientation
+import org.dhis2.mobile.omrocr.resources.form_scan_failed_wrong_shape
 import org.dhis2.mobile.omrocr.resources.form_scan_loading
 import org.dhis2.mobile.omrocr.resources.form_scan_permission_denied
 import org.dhis2.mobile.omrocr.resources.form_scan_photographing_section
 import org.dhis2.mobile.omrocr.resources.form_scan_processing
 import org.dhis2.mobile.omrocr.resources.form_scan_saving
+import org.dhis2.mobile.omrocr.resources.form_scan_setup_mismatch
 import org.dhis2.mobile.omrocr.resources.form_scan_title
 import org.dhis2.mobile.omrocr.resources.form_scan_try_again
 import org.dhis2.mobile.omrocr.ui.component.DiscardScanBottomSheet
+import org.dhis2.mobile.omrocr.ui.component.ReplaceValuesBottomSheet
 import org.dhis2.mobile.omrocr.ui.contracts.CameraCapture
 import org.dhis2.mobile.omrocr.ui.contracts.PlatformBackHandler
 import org.dhis2.mobile.omrocr.ui.state.FormScanStep
@@ -98,6 +104,8 @@ fun FormScanScreen(
         onSaveClick = viewModel::onSaveClick,
         onDiscardConfirmed = viewModel::onDiscardConfirmed,
         onDiscardDismissed = viewModel::onDiscardDismissed,
+        onReplaceConfirmed = viewModel::onReplaceConfirmed,
+        onReplaceDismissed = viewModel::onReplaceDismissed,
     )
 }
 
@@ -115,6 +123,8 @@ fun FormScanContent(
     onSaveClick: () -> Unit,
     onDiscardConfirmed: () -> Unit,
     onDiscardDismissed: () -> Unit,
+    onReplaceConfirmed: () -> Unit,
+    onReplaceDismissed: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -165,6 +175,8 @@ fun FormScanContent(
         ) {
             when (val step = uiState.step) {
                 FormScanStep.Loading -> StatusContent(Res.string.form_scan_loading)
+                FormScanStep.ScanSetupMismatch -> ErrorContent(message = Res.string.form_scan_setup_mismatch)
+                is FormScanStep.NotEditable -> ErrorContent(message = step.reason.message())
                 is FormScanStep.Processing -> StatusContent(Res.string.form_scan_processing)
                 FormScanStep.Saved -> StatusContent(Res.string.form_scan_saving)
                 is FormScanStep.Camera ->
@@ -189,14 +201,14 @@ fun FormScanContent(
                             scan = scan,
                             canSave = uiState.canSave,
                             isSaving = uiState.isSaving,
-                            saveFailed = uiState.saveFailed,
+                            saveError = uiState.saveError,
                             onSaveClick = onSaveClick,
                             onRetakeClick = onRetakeClick,
                         )
                     }
                 is FormScanStep.ScanFailed ->
                     ErrorContent(
-                        message = Res.string.form_scan_failed,
+                        message = step.reason.message(),
                         onTryAgainClick = onTryAgainClick,
                     )
                 is FormScanStep.CameraPermissionDenied ->
@@ -214,7 +226,23 @@ fun FormScanContent(
             onDiscardDismissed = onDiscardDismissed,
         )
     }
+
+    uiState.replaceConfirmationCount?.let { count ->
+        ReplaceValuesBottomSheet(
+            replacedCount = count,
+            onReplaceConfirmed = onReplaceConfirmed,
+            onReplaceDismissed = onReplaceDismissed,
+        )
+    }
 }
+
+private fun RefusalReason?.message(): StringResource =
+    when (this) {
+        RefusalReason.WRONG_SHAPE -> Res.string.form_scan_failed_wrong_shape
+        RefusalReason.ORIENTATION_UNCLEAR -> Res.string.form_scan_failed_orientation
+        RefusalReason.NOT_ALIGNED -> Res.string.form_scan_failed_not_aligned
+        null -> Res.string.form_scan_failed
+    }
 
 private fun FormScanUiState.sectionName(sectionUid: String?): String? =
     sectionUid?.let { uid -> sections.firstOrNull { it.section.uid == uid }?.section?.displayName }
@@ -277,7 +305,7 @@ private fun CameraContent(
 @Composable
 private fun ErrorContent(
     message: StringResource,
-    onTryAgainClick: () -> Unit,
+    onTryAgainClick: (() -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(Spacing.Spacing16),
@@ -290,12 +318,14 @@ private fun ErrorContent(
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center,
         )
-        Button(
-            modifier = Modifier.fillMaxWidth(),
-            style = ButtonStyle.FILLED,
-            text = stringResource(Res.string.form_scan_try_again),
-            onClick = onTryAgainClick,
-        )
+        if (onTryAgainClick != null) {
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                style = ButtonStyle.FILLED,
+                text = stringResource(Res.string.form_scan_try_again),
+                onClick = onTryAgainClick,
+            )
+        }
     }
 }
 
@@ -315,6 +345,8 @@ private fun FormScanContentPreview(uiState: FormScanUiState) {
             onSaveClick = {},
             onDiscardConfirmed = {},
             onDiscardDismissed = {},
+            onReplaceConfirmed = {},
+            onReplaceDismissed = {},
         )
     }
 }

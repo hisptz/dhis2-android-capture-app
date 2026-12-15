@@ -147,6 +147,7 @@ private fun CameraPreview(
                         val section =
                             lockedSection?.let { OpenCvSectionCropper.crop(photo, expected = it) }
                                 ?: OpenCvSectionCropper.crop(photo, expected = null, area = guide)
+                                ?: (if (guide != FULL_FRAME) OpenCvSectionCropper.crop(photo, expected = null) else null)
                                 ?: photo
                         if (section !== photo) photo.recycle()
                         // The capture flag stays set so frames still being analysed can't take a second photo.
